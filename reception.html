@@ -247,6 +247,60 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
  .scene .copy:before{inset:-20px -12px}
 }
 
+
+/* V6.7 — reception entrance: atmospheric legibility, not a card */
+.opening .cover-copy.cover-minimal{
+  position:relative;
+  width:min(92%,590px);
+  padding:clamp(28px,5.5vh,52px) 16px;
+  isolation:isolate;
+  text-shadow:0 3px 18px rgba(12,2,15,.96),0 1px 4px rgba(12,2,15,.95);
+}
+.opening .cover-copy.cover-minimal:before{
+  content:"";
+  display:block!important;
+  position:absolute;
+  z-index:-1;
+  inset:-22px -20px;
+  border:1px solid rgba(255,224,190,.16);
+  border-radius:48% 48% 38px 38px / 18% 18% 38px 38px;
+  background:
+    radial-gradient(ellipse at 50% 48%,
+      rgba(17,5,22,.60) 0%,
+      rgba(17,5,22,.48) 45%,
+      rgba(17,5,22,.25) 72%,
+      rgba(17,5,22,0) 100%);
+  box-shadow:0 12px 50px rgba(0,0,0,.12);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+  pointer-events:none;
+}
+.opening .cover-copy.cover-minimal .cover-kicker{
+  color:#ffe7c7;text-shadow:0 2px 12px #100411;
+}
+.opening .cover-copy.cover-minimal h2{
+  font-size:clamp(43px,10vw,65px);
+  line-height:.98;
+  letter-spacing:-.5px;
+  color:#fff0d6;
+  text-shadow:0 4px 24px #100411,0 0 26px rgba(255,190,224,.24);
+  white-space:nowrap;
+}
+.opening .cover-copy.cover-minimal p{
+  color:#fff4e7;
+  text-shadow:0 2px 13px #100411;
+}
+.opening .cover-copy.cover-minimal .themed-enter{
+  box-shadow:0 7px 28px rgba(0,0,0,.48),0 0 26px rgba(235,170,210,.24);
+}
+@media(max-width:380px){
+ .opening .cover-copy.cover-minimal h2{font-size:clamp(38px,9.6vw,48px)}
+}
+@media(max-height:700px){
+ .opening .cover-copy.cover-minimal{padding:20px 12px}
+ .opening .cover-copy.cover-minimal:before{inset:-14px -12px}
+}
+
 </style></head><body>
 <button class="sound" id="sound" aria-label="Mute music">♫ MUSIC ON</button><div class="progress"><i id="progress"></i></div>
 <div class="opening" id="opening" style="--cover:url('assets/reception-opening.webp')">
@@ -310,6 +364,8 @@ sound.addEventListener('click',()=>{if(!started){started=true;opening.classList.
 /* Attempt audible playback immediately on page load. iOS Safari may require a guest gesture. */
 /* Attempt audible playback immediately on page load, while the entrance is still visible. */
 playMusic();
+/* V6.7 immediate audio readiness retry */
+audio.addEventListener('canplay',()=>{if(audio.paused&&!muted)playMusic();},{once:true});
 window.addEventListener('load',()=>{if(audio.paused&&!muted)playMusic();},{once:true});
 ['pointerdown','touchstart','click','keydown'].forEach(evt=>document.addEventListener(evt,()=>{if(!muted&&audio.paused)playMusic();},{once:true,passive:true}));
 const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&e.intersectionRatio>=.62){const i=pages.indexOf(e.target);pages.forEach(p=>p.classList.remove('active'));e.target.classList.add('active');current=i;progress.style.width=((i+1)/pages.length*100)+'%';}},{root:journey,threshold:[.62,.8]});
