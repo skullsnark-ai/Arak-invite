@@ -1,1 +1,1 @@
-V5 FINAL REVIEW BUILD. Open index.html to choose Wedding or Reception. Keep all files in one folder. Internet is required for fonts and music. This is isolated and does not modify V4, GitHub or Vercel.
+V6.1 iPhone-fixed review build. Upload wedding.html and reception.html separately to the repository root. Each file is self-contained with embedded WebP artwork. One vertical swipe advances exactly one full-screen scene using native iOS scroll snapping. Keep V4 files backed up before replacing.
