@@ -121,6 +121,47 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
  .cover-minimal .themed-enter{margin-top:16px}
 }
 
+
+/* V6.4 — reception text integrated into the cinematic artwork */
+.opening:has(.cover-minimal) .cover-copy{
+  width:min(92%,620px);padding:clamp(24px,5vh,48px) 14px;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  text-shadow:0 3px 24px rgba(0,0,0,.95),0 1px 5px rgba(0,0,0,.9);
+}
+.opening:has(.cover-minimal) .cover-copy:before{display:none}
+.opening:has(.cover-minimal) .cover-copy h2{
+  color:#fff0d4;text-shadow:0 4px 24px #160719,0 0 36px rgba(245,190,225,.28);
+}
+.opening:has(.cover-minimal) .cover-copy p{color:#fff4e8;text-shadow:0 2px 14px #160719}
+.opening:has(.cover-minimal) .cover-kicker,.opening:has(.cover-minimal) .crest{color:#ffe0b8;text-shadow:0 2px 14px #160719}
+.opening:has(.cover-minimal) .cover-rule{background:linear-gradient(90deg,transparent,#f6d5ad,transparent);box-shadow:0 0 12px rgba(255,220,180,.6)}
+.opening:has(.cover-minimal) .themed-enter{margin-top:26px;border-color:#ffe2bc;box-shadow:0 7px 30px rgba(0,0,0,.48),0 0 32px rgba(235,170,210,.35)}
+.scene .copy{
+  width:min(94%,620px);max-height:calc(100dvh - 145px);
+  padding:clamp(18px,3.5vh,32px) clamp(12px,3vw,22px);
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  text-shadow:0 3px 20px rgba(0,0,0,.95),0 1px 5px rgba(0,0,0,.9);
+}
+.scene .copy:before{display:none}
+.scene .copy h1{color:#fff0d4;text-shadow:0 4px 24px #160719,0 0 30px rgba(245,190,225,.24)}
+.scene .copy .eyebrow{color:#ffe0b8;text-shadow:0 2px 12px #160719}
+.scene .copy .lead{color:#fff8f0;text-shadow:0 3px 16px #160719,0 1px 4px #160719}
+.scene .copy .support{color:#ffeadc;text-shadow:0 3px 16px #160719,0 1px 4px #160719}
+.scene .copy .ornament{color:#ffe0b8;text-shadow:0 2px 14px #160719}
+.scene .vignette{
+  background:linear-gradient(180deg,rgba(15,4,20,.48) 0%,rgba(15,4,20,.12) 22%,rgba(15,4,20,.12) 68%,rgba(10,3,14,.62) 100%),
+  radial-gradient(ellipse at 50% 48%,rgba(12,3,16,.12) 0%,rgba(12,3,16,.12) 42%,rgba(8,2,12,.48) 100%);
+}
+.scene .ornate-corners{border-color:rgba(255,218,183,.58);box-shadow:0 0 30px rgba(0,0,0,.22)}
+.scene .ornate-corners i{border-color:#f8d9b2}
+@media(max-height:740px){
+ .scene .copy{padding:14px 10px;max-height:calc(100dvh - 135px)}
+ .scene .copy h1{font-size:clamp(35px,8vw,55px)}
+ .opening:has(.cover-minimal) .cover-copy{padding:20px 12px}
+}
+
 </style></head><body>
 <button class="sound" id="sound" aria-label="Mute music">♫ MUSIC ON</button><div class="progress"><i id="progress"></i></div>
 <div class="opening" id="opening" style="--cover:url('assets/reception-opening.webp')">
