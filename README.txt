@@ -1,0 +1,1 @@
+V5 FINAL REVIEW BUILD. Open index.html to choose Wedding or Reception. Keep all files in one folder. Internet is required for fonts and music. This is isolated and does not modify V4, GitHub or Vercel.
