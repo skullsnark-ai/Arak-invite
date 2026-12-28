@@ -107,11 +107,25 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
  .themed-enter{margin-top:10px;min-height:48px;padding:13px 20px}
 }
 
+
+/* Entrance cover: distinct title card, not a repeat of scene one. */
+.cover-minimal{padding-top:clamp(30px,7vh,64px);padding-bottom:clamp(30px,7vh,64px)}
+.cover-minimal h2{font-size:clamp(48px,12vw,82px);line-height:.98;letter-spacing:1px;margin:24px auto 20px;max-width:none}
+.cover-minimal h2 i{font-style:italic;font-size:.72em}
+.cover-minimal p{font:500 11px "DM Sans",sans-serif;letter-spacing:2.2px;color:#fff0ce;margin:20px auto 8px}
+.cover-dot{font-size:9px;color:var(--gold);padding:0 7px}
+.cover-minimal .themed-enter{margin-top:28px}
+@media(max-height:700px){
+ .cover-minimal{padding-top:20px;padding-bottom:20px}
+ .cover-minimal h2{font-size:clamp(42px,10vw,64px);margin:15px auto}
+ .cover-minimal .themed-enter{margin-top:16px}
+}
+
 </style></head><body>
 <button class="sound" id="sound" aria-label="Mute music">♫ MUSIC ON</button><div class="progress"><i id="progress"></i></div>
 <div class="opening" id="opening" style="--cover:url('assets/wedding-opening.webp')">
       <div class="cover-art" aria-hidden="true"><div class="halo"></div><div class="petals"></div><div class="cover-arch"></div><div class="cover-frame"></div></div>
-      <div class="cover-copy"><div class="crest">✧ &nbsp; ❧ &nbsp; ✧</div><div class="cover-kicker">AN INVITATION TO CELEBRATE</div><h2>A BLESSING<br>FOR A NEW BEGINNING</h2><div class="cover-rule"></div><p>With the blessings of the Almighty and our beloved elders,</p><div class="cover-names">AKILA <span>&amp;</span> ARJUN</div><button class="themed-enter" id="enter">OPEN THE GARDEN GATE <b>✦</b></button></div>
+      <div class="cover-copy cover-minimal"><div class="crest">✧ &nbsp; ❧ &nbsp; ✧</div><div class="cover-kicker">THE WEDDING INVITATION</div><h2>AKILA <i>&amp;</i><br>ARJUN</h2><div class="cover-rule"></div><p>28 JANUARY 2027 <span class="cover-dot">✦</span> CHENNAI</p><button class="themed-enter" id="enter">OPEN THE INVITATION <b>✦</b></button></div>
     </div>
 <main id="journey"><section class="scene scene-1" data-label="THE INVITATION" style="--scene:url('assets/wedding-opening.webp')">
           <div class="image"></div><div class="vignette"></div>
