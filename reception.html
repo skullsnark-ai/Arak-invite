@@ -162,6 +162,58 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
  .opening:has(.cover-minimal) .cover-copy{padding:20px 12px}
 }
 
+
+/* V6.5 — clean reception artwork and cinematic typography */
+.scene .copy{
+  width:min(94%,640px);
+  max-height:calc(100dvh - 150px);
+  padding:clamp(18px,3.8vh,34px) clamp(12px,4vw,26px);
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  text-shadow:0 3px 18px rgba(8,2,12,.98),0 1px 5px rgba(8,2,12,.95);
+}
+.scene .copy:before{display:none!important}
+.scene .copy h1{
+  color:#fff0d6;
+  font-size:clamp(40px,9.4vw,70px);
+  line-height:.99;
+  text-shadow:0 4px 22px #100411,0 0 30px rgba(255,190,224,.28);
+}
+.scene .copy .eyebrow{color:#ffe0bb;text-shadow:0 2px 12px #100411}
+.scene .copy .lead{
+  max-width:28ch;
+  margin:18px auto;
+  color:#fff9f1;
+  font-size:clamp(21px,5vw,27px);
+  line-height:1.36;
+  text-shadow:0 3px 16px #100411,0 1px 5px #100411;
+}
+.scene .copy .support{
+  max-width:31ch;
+  margin:16px auto;
+  color:#ffeadb;
+  font-size:clamp(18px,4.4vw,23px);
+  line-height:1.42;
+  text-shadow:0 3px 16px #100411,0 1px 5px #100411;
+}
+.scene .ornament{color:#ffe0bb;text-shadow:0 2px 12px #100411}
+.scene .vignette{
+  background:
+    linear-gradient(180deg,rgba(13,3,18,.52) 0%,rgba(13,3,18,.16) 25%,rgba(13,3,18,.20) 68%,rgba(9,2,13,.72) 100%),
+    radial-gradient(ellipse at center,rgba(8,2,12,.08) 0%,rgba(8,2,12,.12) 44%,rgba(8,2,12,.50) 100%);
+}
+@media(max-height:740px){
+ .scene .copy{padding:13px 9px;max-height:calc(100dvh - 135px)}
+ .scene .copy h1{font-size:clamp(35px,8vw,54px);margin:10px 0}
+ .scene .copy .lead{font-size:18px;margin:9px auto}
+ .scene .copy .support{font-size:16px;margin:9px auto}
+ .scene .ornament{margin:9px auto}
+}
+
 </style></head><body>
 <button class="sound" id="sound" aria-label="Mute music">♫ MUSIC ON</button><div class="progress"><i id="progress"></i></div>
 <div class="opening" id="opening" style="--cover:url('assets/reception-opening.webp')">
@@ -179,7 +231,7 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
           </article>
           <div class="page-no">01 <span>/</span> 04</div>
           <div class="swipe-cue">SWIPE OR SCROLL <span>↓</span></div>
-        </section><section class="scene scene-2" data-label="THE COUPLE" style="--scene:url('assets/reception-couple.webp')">
+        </section><section class="scene scene-2" data-label="THE COUPLE" style="--scene:url('assets/reception-stage-clean.webp')">
           <div class="image"></div><div class="vignette"></div>
           <div class="ornate-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <article class="copy">
@@ -201,7 +253,7 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
           </article>
           <div class="page-no">03 <span>/</span> 04</div>
           <div class="swipe-cue">SWIPE OR SCROLL <span>↓</span></div>
-        </section><section class="scene scene-4" data-label="THE CELEBRATION" style="--scene:url('assets/reception-finale.webp')">
+        </section><section class="scene scene-4" data-label="THE CELEBRATION" style="--scene:url('assets/reception-dance.webp')">
           <div class="image"></div><div class="vignette"></div>
           <div class="ornate-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <article class="copy">
@@ -213,13 +265,18 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
           <div class="page-no">04 <span>/</span> 04</div>
           <div class="swipe-cue">SWIPE OR SCROLL <span>↓</span></div>
         </section></main>
-<audio id="music" preload="none" loop src="https://res.cloudinary.com/vnhymxcr/video/upload/v1798399867/IDK_How_Clean_Karaoke_Karan_Aujla_Punjabi_Karaoke_Pro_shorts_karanaujla_viral.mp3"></audio>
+<audio id="music" preload="auto" autoplay loop playsinline src="https://res.cloudinary.com/vnhymxcr/video/upload/v1798399867/IDK_How_Clean_Karaoke_Karan_Aujla_Punjabi_Karaoke_Pro_shorts_karanaujla_viral.mp3"></audio>
 <script>
 const journey=document.getElementById('journey'),pages=[...document.querySelectorAll('.scene')],opening=document.getElementById('opening'),audio=document.getElementById('music'),sound=document.getElementById('sound'),progress=document.getElementById('progress');
 let started=false,muted=false,wasPlaying=false,current=0;
-function begin(){if(started)return;started=true;audio.volume=.62;audio.muted=false;audio.play().then(()=>{sound.textContent='♫ MUSIC ON'}).catch(()=>{sound.textContent='♫ TAP MUSIC'});opening.classList.add('hide');setTimeout(()=>opening.remove(),1600);}
+audio.volume=.62;
+function playMusic(){if(muted)return;audio.muted=false;audio.play().then(()=>{sound.textContent='♫ MUSIC ON'}).catch(()=>{sound.textContent='♫ TAP FOR MUSIC'});}
+function begin(){if(started){playMusic();return;}started=true;playMusic();opening.classList.add('hide');setTimeout(()=>opening.remove(),1600);}
 document.getElementById('enter').addEventListener('click',begin);
-sound.addEventListener('click',()=>{if(!started){begin();return}muted=!muted;audio.muted=muted;sound.textContent=muted?'♫ MUSIC MUTED':'♫ MUSIC ON';if(!muted&&audio.paused)audio.play().catch(()=>{})});
+sound.addEventListener('click',()=>{if(!started){started=true;opening.classList.add('hide');setTimeout(()=>opening.remove(),1600);}muted=!muted;audio.muted=muted;sound.textContent=muted?'♫ MUSIC MUTED':'♫ MUSIC ON';if(!muted)playMusic();});
+/* Attempt audible playback immediately on page load. iOS Safari may require a guest gesture. */
+window.addEventListener('load',()=>{playMusic();},{once:true});
+['pointerdown','touchstart','click','keydown'].forEach(evt=>document.addEventListener(evt,()=>{if(!muted&&audio.paused)playMusic();},{once:true,passive:true}));
 const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&e.intersectionRatio>=.62){const i=pages.indexOf(e.target);pages.forEach(p=>p.classList.remove('active'));e.target.classList.add('active');current=i;progress.style.width=((i+1)/pages.length*100)+'%';}},{root:journey,threshold:[.62,.8]});
 pages.forEach(p=>observer.observe(p));pages[0].classList.add('active');
 document.addEventListener('visibilitychange',()=>{if(document.hidden){wasPlaying=!audio.paused&&!muted;audio.pause()}else if(wasPlaying&&started&&!muted){audio.play().catch(()=>{})}});
