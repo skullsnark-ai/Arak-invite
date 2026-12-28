@@ -301,6 +301,30 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
  .opening .cover-copy.cover-minimal:before{inset:-14px -12px}
 }
 
+
+/* V7 reception motion prototype — animated couple scene, original approved copy */
+.scene-2 .image{
+  background-position:center 42%;
+  filter:brightness(.72) saturate(1.12);
+  transform:scale(1.08);
+}
+.scene-2.active .image{
+  filter:brightness(.78) saturate(1.16);
+  transform:scale(1.02);
+}
+.scene-2 .vignette{
+  background:
+    linear-gradient(180deg,rgba(13,3,18,.46) 0%,rgba(13,3,18,.20) 34%,rgba(9,2,13,.62) 100%),
+    radial-gradient(ellipse at center,rgba(8,2,12,.05) 0%,rgba(8,2,12,.40) 100%);
+}
+.scene-2 .copy{
+  background:radial-gradient(ellipse at center,rgba(19,6,22,.66) 0%,rgba(19,6,22,.42) 68%,rgba(19,6,22,0) 100%);
+  border-color:rgba(239,184,223,.22);
+  box-shadow:0 18px 60px rgba(0,0,0,.14);
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+}
+@media(prefers-reduced-motion:reduce){.scene-2 .image{transform:none!important}}
+
 </style></head><body>
 <button class="sound" id="sound" aria-label="Mute music">♫ MUSIC ON</button><div class="progress"><i id="progress"></i></div>
 <div class="opening" id="opening" style="--cover:url('assets/reception-opening.webp')">
@@ -318,7 +342,7 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
           </article>
           <div class="page-no">01 <span>/</span> 04</div>
           <div class="swipe-cue">SWIPE OR SCROLL <span>↓</span></div>
-        </section><section class="scene scene-2" data-label="THE COUPLE" style="--scene:url('assets/reception-stage-clean.webp')">
+        </section><section class="scene scene-2" data-label="THE COUPLE" style="--scene:url('assets/reception-couple-motion.gif')">
           <div class="image"></div><div class="vignette"></div>
           <div class="ornate-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <article class="copy">
@@ -347,7 +371,7 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
             <div class="eyebrow">THE CELEBRATION</div>
             <h1>LOVE. LAUGHTER.<br>MUSIC. DANCE.</h1>
             <div class="ornament">✦ &nbsp; ❧ &nbsp; ✦</div>
-            <p class="lead">Punjabi beats, Dhol, DJ , Spirits and delicious food!</p><p class="support">Your presence, love and blessings would mean the world to us as we begin this new chapter together.<br><br>With love,<br>The Families of Arjun &amp; Akila<br><br>Let’s celebrate love, togetherness and happily ever after!</p>
+            <p class="lead">Punjabi beats, Dhol, DJ, Spirits and delicious food!</p><p class="support">Your presence, love and blessings would mean the world to us as we begin this new chapter together.<br><br>With love,<br>The Families of Arjun &amp; Akila<br><br>Let’s celebrate love, togetherness and happily ever after!</p>
           </article>
           <div class="page-no">04 <span>/</span> 04</div>
           <div class="swipe-cue">SWIPE OR SCROLL <span>↓</span></div>
