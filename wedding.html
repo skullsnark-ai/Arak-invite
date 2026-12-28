@@ -182,7 +182,9 @@ function begin(){if(started){playMusic();return;}started=true;playMusic();openin
 document.getElementById('enter').addEventListener('click',begin);
 sound.addEventListener('click',()=>{if(!started){started=true;opening.classList.add('hide');setTimeout(()=>opening.remove(),1600);}muted=!muted;audio.muted=muted;sound.textContent=muted?'♫ MUSIC MUTED':'♫ MUSIC ON';if(!muted)playMusic();});
 /* Attempt audible playback immediately on page load. iOS Safari may require a guest gesture. */
-window.addEventListener('load',()=>{playMusic();},{once:true});
+/* Attempt audible playback immediately on page load, while the entrance is still visible. */
+playMusic();
+window.addEventListener('load',()=>{if(audio.paused&&!muted)playMusic();},{once:true});
 ['pointerdown','touchstart','click','keydown'].forEach(evt=>document.addEventListener(evt,()=>{if(!muted&&audio.paused)playMusic();},{once:true,passive:true}));
 const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&e.intersectionRatio>=.62){const i=pages.indexOf(e.target);pages.forEach(p=>p.classList.remove('active'));e.target.classList.add('active');current=i;progress.style.width=((i+1)/pages.length*100)+'%';}},{root:journey,threshold:[.62,.8]});
 pages.forEach(p=>observer.observe(p));pages[0].classList.add('active');
