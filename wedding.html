@@ -127,6 +127,13 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
 .scene-1 .copy .support,.scene-2 .copy .support{max-width:34ch;line-height:1.42}
 .scene-2 .copy .lead{margin-bottom:14px}
 
+
+/* V7 motion film layer — video plays silently beneath editable HTML copy. */
+.motion-video{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.scene-2.active .motion-video{opacity:1}
+.scene-2.active .image{opacity:.0}
+@media(prefers-reduced-motion:reduce){.motion-video{display:none!important}.scene-2.active .image{opacity:1}}
+
 </style></head><body>
 <button class="sound" id="sound" aria-label="Mute music">♫ MUSIC ON</button><div class="progress"><i id="progress"></i></div>
 <div class="opening" id="opening" style="--cover:url('assets/wedding-opening.webp')">
@@ -146,7 +153,7 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
           <div class="page-no">01 <span>/</span> 04</div>
           <div class="swipe-cue">SWIPE OR SCROLL <span>↓</span></div>
         </section><section class="scene scene-2" data-label="THE COUPLE" style="--scene:url('assets/wedding-couple.webp')">
-          <div class="image"></div><div class="vignette"></div>
+          <div class="image"></div><video class="motion-video" autoplay muted loop playsinline preload="auto" poster="assets/wedding-couple.webp"><source src="assets/wedding-cinematic-scenes.mp4" type="video/mp4"></video><div class="vignette"></div>
           <div class="ornate-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <article class="copy">
             <div class="eyebrow">THE COUPLE</div>

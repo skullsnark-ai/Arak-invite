@@ -325,12 +325,33 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
 }
 @media(prefers-reduced-motion:reduce){.scene-2 .image{transform:none!important}}
 
+
+/* V7 motion film layer — video plays silently beneath editable HTML copy. */
+.motion-video{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.scene-2.active .motion-video{opacity:1}
+.scene-2.active .image{opacity:.0}
+@media(prefers-reduced-motion:reduce){.motion-video{display:none!important}.scene-2.active .image{opacity:1}}
+
+
+/* V7 FINAL — disco-ball trigger followed by the illustrated couple film */
+.film-overlay{position:fixed;z-index:100;inset:0;background:#100714;display:grid;place-items:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .9s ease,visibility .9s}
+.film-overlay.playing{opacity:1;visibility:visible;pointer-events:auto}
+.film-overlay video{width:100%;height:100%;object-fit:cover;object-position:center;background:#100714}
+.film-overlay.finished{opacity:0;visibility:hidden}
+.opening.hide{opacity:0;transform:scale(1.08);pointer-events:none}
+@media(prefers-reduced-motion:reduce){.film-overlay{transition:none}}
+
 </style></head><body>
 <button class="sound" id="sound" aria-label="Mute music">♫ MUSIC ON</button><div class="progress"><i id="progress"></i></div>
 <div class="opening" id="opening" style="--cover:url('assets/reception-opening.webp')">
       <div class="cover-art" aria-hidden="true"><div class="halo"></div><div class="petals"></div><div class="cover-arch"></div><div class="cover-frame"></div></div>
       <div class="cover-copy cover-minimal"><div class="crest">✧ &nbsp; ❧ &nbsp; ✧</div><div class="cover-kicker">THE WEDDING RECEPTION</div><h2>ARJUN <i>&amp;</i><br>AKILA</h2><div class="cover-rule"></div><p>29 JANUARY 2027 <span class="cover-dot">✦</span> CHENNAI</p><button class="themed-enter" id="enter">JOIN THE CELEBRATION <b>✦</b></button></div>
     </div>
+<div class="film-overlay" id="filmOverlay" aria-hidden="true">
+  <video id="openingFilm" playsinline webkit-playsinline preload="auto" poster="assets/reception-stage-clean.webp">
+    <source src="assets/reception-opening-film.mp4" type="video/mp4">
+  </video>
+</div>
 <main id="journey"><section class="scene scene-1" data-label="THE INVITATION" style="--scene:url('assets/reception-opening.webp')">
           <div class="image"></div><div class="vignette"></div>
           <div class="ornate-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -343,7 +364,7 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
           <div class="page-no">01 <span>/</span> 04</div>
           <div class="swipe-cue">SWIPE OR SCROLL <span>↓</span></div>
         </section><section class="scene scene-2" data-label="THE COUPLE" style="--scene:url('assets/reception-couple-motion.gif')">
-          <div class="image"></div><div class="vignette"></div>
+          <div class="image"></div><video class="motion-video" autoplay muted loop playsinline preload="auto" poster="assets/reception-stage-clean.webp"><source src="assets/reception-couple-motion.mp4" type="video/mp4"></video><div class="vignette"></div>
           <div class="ornate-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <article class="copy">
             <div class="eyebrow">THE COUPLE</div>
@@ -378,20 +399,17 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
         </section></main>
 <audio id="music" preload="auto" autoplay loop playsinline src="https://res.cloudinary.com/vnhymxcr/video/upload/v1798399867/IDK_How_Clean_Karaoke_Karan_Aujla_Punjabi_Karaoke_Pro_shorts_karanaujla_viral.mp3"></audio>
 <script>
-const journey=document.getElementById('journey'),pages=[...document.querySelectorAll('.scene')],opening=document.getElementById('opening'),audio=document.getElementById('music'),sound=document.getElementById('sound'),progress=document.getElementById('progress');
+const journey=document.getElementById('journey'),pages=[...document.querySelectorAll('.scene')],opening=document.getElementById('opening'),audio=document.getElementById('music'),sound=document.getElementById('sound'),progress=document.getElementById('progress'),filmOverlay=document.getElementById('filmOverlay'),openingFilm=document.getElementById('openingFilm');
 let started=false,muted=false,wasPlaying=false,current=0;
 audio.volume=.62;
 function playMusic(){if(muted)return;audio.muted=false;audio.play().then(()=>{sound.textContent='♫ MUSIC ON'}).catch(()=>{sound.textContent='♫ TAP FOR MUSIC'});}
-function begin(){if(started){playMusic();return;}started=true;playMusic();opening.classList.add('hide');setTimeout(()=>opening.remove(),1600);}
+function revealInvitation(){filmOverlay.classList.remove('playing');filmOverlay.classList.add('finished');setTimeout(()=>{filmOverlay.style.display='none';opening.classList.add('hide');setTimeout(()=>opening.remove(),1300);},650);}
+function begin(){if(started)return;started=true;playMusic();opening.classList.add('hide');filmOverlay.classList.add('playing');filmOverlay.setAttribute('aria-hidden','false');openingFilm.currentTime=0;openingFilm.play().catch(()=>revealInvitation());setTimeout(()=>opening.remove(),1500);}
 document.getElementById('enter').addEventListener('click',begin);
-sound.addEventListener('click',()=>{if(!started){started=true;opening.classList.add('hide');setTimeout(()=>opening.remove(),1600);}muted=!muted;audio.muted=muted;sound.textContent=muted?'♫ MUSIC MUTED':'♫ MUSIC ON';if(!muted)playMusic();});
-/* Attempt audible playback immediately on page load. iOS Safari may require a guest gesture. */
-/* Attempt audible playback immediately on page load, while the entrance is still visible. */
-playMusic();
-/* V6.7 immediate audio readiness retry */
-audio.addEventListener('canplay',()=>{if(audio.paused&&!muted)playMusic();},{once:true});
-window.addEventListener('load',()=>{if(audio.paused&&!muted)playMusic();},{once:true});
-['pointerdown','touchstart','click','keydown'].forEach(evt=>document.addEventListener(evt,()=>{if(!muted&&audio.paused)playMusic();},{once:true,passive:true}));
+openingFilm.addEventListener('ended',revealInvitation);
+openingFilm.addEventListener('error',revealInvitation);
+sound.addEventListener('click',()=>{muted=!muted;audio.muted=muted;sound.textContent=muted?'♫ MUSIC MUTED':'♫ MUSIC ON';if(!muted&&started)playMusic();});
+/* iPhone Safari starts both soundtrack and film from the disco-ball tap. */
 const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&e.intersectionRatio>=.62){const i=pages.indexOf(e.target);pages.forEach(p=>p.classList.remove('active'));e.target.classList.add('active');current=i;progress.style.width=((i+1)/pages.length*100)+'%';}},{root:journey,threshold:[.62,.8]});
 pages.forEach(p=>observer.observe(p));pages[0].classList.add('active');
 document.addEventListener('visibilitychange',()=>{if(document.hidden){wasPlaying=!audio.paused&&!muted;audio.pause()}else if(wasPlaying&&started&&!muted){audio.play().catch(()=>{})}});
