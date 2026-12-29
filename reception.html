@@ -388,46 +388,6 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
 }
 
 
-/* V8 CREATIVE PASS — Bollywood premiere atmosphere, cinematic title treatment */
-.opening{perspective:1500px;background:#160d20}
-.opening:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 45%,transparent 12%,rgba(8,2,14,.62) 100%);pointer-events:none}
-.opening .cover-art{filter:saturate(1.18) contrast(1.05)}
-.opening .cover-arch{inset:4% 6%;border:1px solid rgba(255,216,174,.92);box-shadow:inset 0 0 0 7px rgba(255,215,174,.12),0 0 50px rgba(255,160,216,.25)}
-.opening .cover-frame{inset:13px;border-color:rgba(255,231,205,.72)}
-.opening .halo{border-color:#f8c7e4aa;box-shadow:0 0 0 13px #f8c7e422,0 0 95px #e88ecb55,inset 0 0 60px #e88ecb44}
-.opening .cover-copy{z-index:5;opacity:0;transform:translateY(18px);transition:opacity .9s .2s,transform 1s .15s}
-.opening:not(.hide) .cover-copy{opacity:1;transform:none}
-.opening.hide .cover-copy{opacity:0;transform:translateY(-18px)}
-.opening .cover-copy.cover-minimal{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
-.opening .cover-copy.cover-minimal:before{display:none!important}
-.opening .cover-copy h2{font-size:clamp(50px,12vw,84px);line-height:.92;letter-spacing:1px;color:#fff0e7;text-shadow:0 4px 26px #130616,0 0 30px #f4a8d7aa}
-.opening .cover-copy .crest{font-size:34px;color:#ffd9eb;text-shadow:0 2px 14px #130616}
-.opening .cover-copy .themed-enter{border-radius:3px;border:1px solid #ffe1d4;background:linear-gradient(135deg,#ffe9d4,#cf8ab9);color:#281127;box-shadow:0 8px 35px #08020b88,0 0 30px #eea4d655;letter-spacing:2px}
-.scene{padding:calc(env(safe-area-inset-top) + 58px) 18px calc(env(safe-area-inset-bottom) + 58px)}
-.scene .image{filter:brightness(.78) saturate(1.2) contrast(1.04);transform:scale(1.13);transition:transform 12s cubic-bezier(.15,.65,.2,1),filter 2s}
-.scene.active .image{transform:scale(1.015);filter:brightness(.91) saturate(1.24) contrast(1.04)}
-.scene .vignette{background:linear-gradient(180deg,rgba(13,3,18,.14),rgba(13,3,18,.10) 35%,rgba(9,2,13,.64)),radial-gradient(ellipse,transparent 25%,rgba(8,2,12,.48))}
-.scene .ornate-corners{inset:13px 10px;border:1px solid rgba(255,211,231,.82);border-radius:7px;box-shadow:inset 0 0 0 5px rgba(255,220,239,.08),inset 0 0 55px #0003,0 0 30px #0004}
-.scene .ornate-corners:before,.scene .ornate-corners:after{content:"✦  ✧  ✦";position:absolute;left:50%;transform:translateX(-50%);color:#ffd6e9;font-size:16px;letter-spacing:8px;text-shadow:0 2px 12px #100411}
-.scene .ornate-corners:before{top:8px}.scene .ornate-corners:after{bottom:8px}
-.scene .copy{width:min(100%,620px);max-height:calc(100dvh - 150px);padding:clamp(24px,5vh,44px) clamp(18px,5vw,36px);border:1px solid rgba(255,218,238,.46);border-radius:3px;background:linear-gradient(180deg,rgba(24,7,27,.54),rgba(12,4,18,.68));box-shadow:0 25px 85px #07020a77,inset 0 0 0 5px rgba(255,218,238,.045);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;transform:translateY(48px) scale(.95);filter:blur(10px);transition:opacity 1s .12s,transform 1.3s cubic-bezier(.16,.78,.18,1),filter 1s}
-.scene.active .copy{opacity:1;transform:none;filter:none}
-.scene .copy:before{content:"";position:absolute;inset:9px;border:1px solid rgba(255,218,238,.19);pointer-events:none}
-.scene .copy>*{position:relative}
-.scene .copy h1{font-size:clamp(44px,10vw,76px);line-height:.95;letter-spacing:.2px;color:#fff0e8;text-shadow:0 4px 24px #100411,0 0 28px rgba(255,165,215,.28)}
-.scene .copy .eyebrow{font-size:10px;letter-spacing:4px;color:#ffd8e9}
-.scene .copy .lead{font-size:clamp(21px,5vw,28px);line-height:1.36;color:#fffaf5}
-.scene .copy .support{font-size:clamp(18px,4.4vw,23px);line-height:1.43;color:#ffe9e0}
-.scene .ornament{font-size:22px;color:#ffd7e9;margin:20px auto}
-.scene .directions{border-radius:3px;background:linear-gradient(135deg,#ffe8e2,#d58ebd);color:#261326;letter-spacing:2px}
-.scene.active .cinematic-atmosphere{opacity:.9}
-.film-overlay{background:#100713}
-.film-overlay video{filter:saturate(1.12) contrast(1.04)}
-.page-no{bottom:calc(env(safe-area-inset-bottom) + 28px);font-size:9px;letter-spacing:4px}
-.swipe-cue{bottom:calc(env(safe-area-inset-bottom) + 9px);font-size:7px;letter-spacing:2.5px}
-@media(max-height:720px){.scene .copy{padding:17px 14px;max-height:calc(100dvh - 132px)}.scene .copy h1{font-size:clamp(35px,8vw,57px);margin:10px 0}.scene .ornament{margin:10px auto}.scene .copy .lead,.scene .copy .support{font-size:17px;margin:8px auto}}
-@media(prefers-reduced-motion:reduce){.scene .copy{transition:none!important}}
-
 </style></head><body>
 <button class="sound" id="sound" aria-label="Mute music">♫ MUSIC ON</button><div class="progress"><i id="progress"></i></div>
 <div class="opening" id="opening" style="--cover:url('assets/reception-opening.webp')">
@@ -516,7 +476,7 @@ function begin(){
 }
 document.getElementById('enter').addEventListener('click',begin);
 opening.addEventListener('pointerup',event=>{if(!event.target.closest('button'))begin();});
-entranceTimer=setTimeout(begin,3000);
+entranceTimer=setTimeout(begin,8000);
 openingFilm.addEventListener('ended',revealInvitation);
 openingFilm.addEventListener('timeupdate',()=>{
   if(Number.isFinite(openingFilm.duration)&&openingFilm.duration>0&&openingFilm.currentTime>=openingFilm.duration-.35)revealInvitation();
