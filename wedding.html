@@ -217,6 +217,14 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
 @keyframes wedding-reveal{0%{opacity:0;transform:scale(.3);clip-path:circle(15% at 50% 50%);filter:blur(0)}18%{opacity:1}68%{opacity:1;transform:scale(1.16);clip-path:circle(100% at 50% 50%);filter:blur(2px)}100%{opacity:0;transform:scale(1.42);clip-path:circle(140% at 50% 50%);filter:blur(16px)}}
 @media(max-width:380px){.gate-medallion{width:88px}}
 @media(prefers-reduced-motion:reduce){.gate-panel,.gate-medallion{transition:none!important}.wedding-transition{display:none}}
+
+/* COUPLE-LED PAGE ARRIVALS — foreground entrance, then dissolve into the scene */
+.couple-arrival{position:fixed;z-index:74;inset:0;pointer-events:none;opacity:0;background-position:center;background-repeat:no-repeat;background-size:cover;filter:blur(0) brightness(1.08);transform:scale(.78);}
+.couple-arrival.run{animation:couple-arrive-dissolve 1.95s cubic-bezier(.18,.72,.16,1) both}
+@keyframes couple-arrive-dissolve{0%{opacity:0;transform:scale(.72);filter:blur(0) brightness(1.18)}12%{opacity:1}42%{opacity:1;transform:scale(1.02);filter:blur(0) brightness(1.04)}72%{opacity:.78;transform:scale(1.12);filter:blur(9px) brightness(.9)}100%{opacity:0;transform:scale(1.22);filter:blur(24px) brightness(.78)}}
+.scene .copy{opacity:0!important;transform:translateY(30px) scale(.97)!important;filter:blur(12px)!important;transition:opacity .75s ease .12s,transform .95s cubic-bezier(.2,.7,.2,1) .12s,filter .75s ease .12s!important}
+.scene.revealed .copy{opacity:1!important;transform:none!important;filter:none!important}
+@media(prefers-reduced-motion:reduce){.couple-arrival{display:none}.scene .copy{opacity:1!important;transform:none!important;filter:none!important}}
 </style></head><body>
 <button class="sound" id="sound" aria-label="Mute music">♫ MUSIC ON</button><div class="progress"><i id="progress"></i></div>
 <div class="opening" id="opening" style="--cover:url('assets/wedding-opening.webp')">
@@ -274,6 +282,8 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
 const journey=document.getElementById('journey'),pages=[...document.querySelectorAll('.scene')],opening=document.getElementById('opening'),audio=document.getElementById('music'),sound=document.getElementById('sound'),progress=document.getElementById('progress');
 let started=false,muted=false,wasPlaying=false,current=0,entranceTimer=null,transitioning=false;
 const transitionLayer=document.createElement('div');transitionLayer.className='wedding-transition';transitionLayer.setAttribute('aria-hidden','true');document.body.appendChild(transitionLayer);
+const coupleArrival=document.createElement('div');coupleArrival.className='couple-arrival';coupleArrival.setAttribute('aria-hidden','true');document.body.appendChild(coupleArrival);
+function showCoupleArrival(index){const page=pages[index],image=page.querySelector('.image');const bg=getComputedStyle(image).backgroundImage;coupleArrival.style.backgroundImage=bg;coupleArrival.classList.remove('run');void coupleArrival.offsetWidth;coupleArrival.classList.add('run');pages.forEach(p=>p.classList.remove('revealed'));setTimeout(()=>{page.classList.add('revealed');},1320);setTimeout(()=>coupleArrival.classList.remove('run'),2000);}
 audio.volume=.62;
 function playMusic(){if(muted)return;audio.muted=false;audio.play().then(()=>{sound.textContent='♫ MUSIC ON'}).catch(()=>{sound.textContent='♫ TAP FOR MUSIC'});}
 function begin(){if(started)return;started=true;clearTimeout(entranceTimer);playMusic();transitionLayer.style.backgroundImage="url('assets/wedding-couple.webp')";opening.classList.add('gate-open');setTimeout(()=>{transitionLayer.classList.add('run');opening.classList.add('hide');setTimeout(()=>{opening.remove();transitionLayer.classList.remove('run');},1400);},650);}
@@ -281,9 +291,11 @@ document.getElementById('enter').addEventListener('click',begin);
 opening.addEventListener('pointerup',event=>{if(!event.target.closest('button'))begin();});
 entranceTimer=setTimeout(begin,8000);
 sound.addEventListener('click',()=>{if(!started){started=true;clearTimeout(entranceTimer);opening.classList.add('hide');setTimeout(()=>opening.remove(),1600);}muted=!muted;audio.muted=muted;sound.textContent=muted?'♫ MUSIC MUTED':'♫ MUSIC ON';if(!muted)playMusic();});
-function revealPage(index){if(index===current||transitioning||!started)return;transitioning=true;const image=pages[index].querySelector('.image');transitionLayer.style.backgroundImage=getComputedStyle(image).backgroundImage;transitionLayer.classList.remove('run');void transitionLayer.offsetWidth;transitionLayer.classList.add('run');setTimeout(()=>{transitionLayer.classList.remove('run');transitioning=false;},1350);}
+function revealPage(index){if(index===current||transitioning||!started)return;transitioning=true;showCoupleArrival(index);transitionLayer.style.backgroundImage=getComputedStyle(pages[index].querySelector('.image')).backgroundImage;transitionLayer.classList.remove('run');void transitionLayer.offsetWidth;transitionLayer.classList.add('run');setTimeout(()=>{transitionLayer.classList.remove('run');transitioning=false;},1400);}
 const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&e.intersectionRatio>=.62){const i=pages.indexOf(e.target);if(i!==current)revealPage(i);pages.forEach(p=>p.classList.remove('active'));e.target.classList.add('active');current=i;progress.style.width=((i+1)/pages.length*100)+'%';}},{root:journey,threshold:[.62,.8]});
 pages.forEach(p=>observer.observe(p));pages[0].classList.add('active');
+/* First story page receives the same couple-led reveal after the gate-fold. */
+setTimeout(()=>{if(started)showCoupleArrival(0);},1750);
 const motionScene=pages.find(page=>page.classList.contains('scene-2'));
 const motionVideo=motionScene?.querySelector('.motion-video');
 if(motionVideo&&motionScene){
