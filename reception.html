@@ -327,7 +327,7 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
 
 
 /* V7 motion film layer — video plays silently beneath editable HTML copy. */
-.motion-video{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.motion-video{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
 .scene-2.active .motion-video{opacity:1}
 .scene-2.active .image{opacity:.0}
 @media(prefers-reduced-motion:reduce){.motion-video{display:none!important}.scene-2.active .image{opacity:1}}
@@ -336,7 +336,7 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
 /* V7 FINAL — disco-ball trigger followed by the illustrated couple film */
 .film-overlay{position:fixed;z-index:100;inset:0;background:#100714;display:grid;place-items:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .9s ease,visibility .9s}
 .film-overlay.playing{opacity:1;visibility:visible;pointer-events:auto}
-.film-overlay video{width:100%;height:100%;object-fit:cover;object-position:center;background:#100714}
+.film-overlay video{display:block;position:absolute;inset:0;width:100vw;height:100%;height:100dvh;min-height:100%;object-fit:cover;object-position:50% 50%;background:#100714}
 .film-overlay.finished{opacity:0;visibility:hidden}
 .opening.hide{opacity:0;transform:scale(1.08);pointer-events:none}
 @media(prefers-reduced-motion:reduce){.film-overlay{transition:none}}
@@ -403,8 +403,8 @@ const journey=document.getElementById('journey'),pages=[...document.querySelecto
 let started=false,muted=false,wasPlaying=false,current=0;
 audio.volume=.62;
 function playMusic(){if(muted)return;audio.muted=false;audio.play().then(()=>{sound.textContent='♫ MUSIC ON'}).catch(()=>{sound.textContent='♫ TAP FOR MUSIC'});}
-function revealInvitation(){filmOverlay.classList.remove('playing');filmOverlay.classList.add('finished');setTimeout(()=>{filmOverlay.style.display='none';opening.classList.add('hide');setTimeout(()=>opening.remove(),1300);},650);}
-function begin(){if(started)return;started=true;playMusic();opening.classList.add('hide');filmOverlay.classList.add('playing');filmOverlay.setAttribute('aria-hidden','false');openingFilm.currentTime=0;openingFilm.play().catch(()=>revealInvitation());setTimeout(()=>opening.remove(),1500);}
+function revealInvitation(){if(filmOverlay.dataset.finished==='1')return;filmOverlay.dataset.finished='1';filmOverlay.classList.remove('playing');filmOverlay.classList.add('finished');setTimeout(()=>{filmOverlay.style.display='none';opening.remove();},700);}
+function begin(){if(started)return;started=true;playMusic();opening.classList.add('hide');filmOverlay.classList.add('playing');filmOverlay.setAttribute('aria-hidden','false');openingFilm.currentTime=0;openingFilm.play().catch(()=>revealInvitation());}
 document.getElementById('enter').addEventListener('click',begin);
 openingFilm.addEventListener('ended',revealInvitation);
 openingFilm.addEventListener('error',revealInvitation);
