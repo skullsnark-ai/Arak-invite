@@ -180,10 +180,58 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
   .cinematic-atmosphere,.cinematic-atmosphere:before,.cinematic-atmosphere:after{animation:none!important}
 }
 
+
+/* V8 CREATIVE PASS — floral gate-fold, layered editorial invitation, cinematic scene choreography */
+.opening{perspective:1600px;background:#21151b}
+.opening:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 48%,transparent 18%,rgba(18,10,13,.48) 100%);pointer-events:none}
+.gate-fold{position:absolute;z-index:3;inset:3.2% 4.2%;display:grid;grid-template-columns:1fr 1fr;perspective:1400px;pointer-events:none}
+.gate-panel{position:relative;overflow:hidden;border:1px solid rgba(255,230,190,.9);background:linear-gradient(135deg,rgba(255,245,225,.97),rgba(218,183,157,.96) 46%,rgba(130,81,73,.97));box-shadow:inset 0 0 0 7px rgba(255,248,230,.25),inset 0 0 45px rgba(76,36,34,.24),0 18px 60px #12090a88;transition:transform 1.8s cubic-bezier(.2,.72,.12,1),filter 1.2s}
+.gate-panel:first-child{transform-origin:left center;border-radius:48% 0 0 8px}
+.gate-panel:last-child{transform-origin:right center;border-radius:0 48% 8px 0}
+.gate-panel:before{content:"";position:absolute;inset:12px;border:1px solid rgba(120,72,55,.58);outline:1px solid rgba(255,250,224,.55);outline-offset:5px}
+.gate-panel:after{content:"❧  ✿  ❧";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);font:clamp(28px,8vw,64px) Georgia,serif;letter-spacing:10px;color:#8e5a50;text-shadow:0 2px 0 #fff1d8,0 5px 12px #56332e55;white-space:nowrap}
+.gate-panel:last-child:after{transform:translate(-50%,-50%) rotate(90deg)}
+.gate-medallion{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(96px,25vw,170px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;border:2px solid #f9e7c2;background:radial-gradient(circle,#fff2d7 0 46%,#bd8d68 47% 50%,#f5dfbd 51% 57%,#8f5d51 58%);box-shadow:0 8px 35px #29110f88;color:#75443f;font:italic 24px Georgia,serif;transition:opacity .7s,transform 1s}
+.opening.hide .gate-panel:first-child{transform:rotateY(-112deg);filter:brightness(.8)}
+.opening.hide .gate-panel:last-child{transform:rotateY(112deg);filter:brightness(.8)}
+.opening.hide .gate-medallion{opacity:0;transform:translate(-50%,-50%) scale(.65)}
+.opening .cover-copy{z-index:6;opacity:0;transform:translateY(18px);transition:opacity .7s .25s,transform .9s .2s}
+.opening:not(.hide) .cover-copy{opacity:1;transform:none}
+.opening.hide .cover-copy{opacity:0;transform:translateY(-12px)}
+.opening .cover-art{filter:saturate(1.1)}
+.cover-copy.cover-minimal{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.cover-copy.cover-minimal:before{display:none!important}
+.cover-copy h2{font-size:clamp(48px,12vw,82px);letter-spacing:1px;text-shadow:0 3px 28px #3a1e1a}
+.cover-copy .crest{font-size:32px;color:#fff0d0;text-shadow:0 2px 14px #542c29}
+.cover-copy .themed-enter{border-radius:3px;background:linear-gradient(135deg,#fff1d1,#c69a6d);border:1px solid #fff0ce;box-shadow:0 8px 30px #301a1a77;letter-spacing:2px}
+.scene{padding:calc(env(safe-area-inset-top) + 58px) 18px calc(env(safe-area-inset-bottom) + 58px)}
+.scene .image{filter:brightness(.79) saturate(1.18);transform:scale(1.12);transition:transform 11s cubic-bezier(.15,.65,.2,1),filter 2s}
+.scene.active .image{transform:scale(1.015);filter:brightness(.91) saturate(1.22)}
+.scene .vignette{background:linear-gradient(180deg,rgba(24,12,15,.12),rgba(25,11,15,.08) 35%,rgba(18,8,12,.56)),radial-gradient(ellipse,transparent 28%,rgba(10,4,7,.44))}
+.scene .ornate-corners{inset:13px 10px;border:1px solid rgba(255,225,180,.86);border-radius:47% 47% 8px 8px/13% 13% 8px 8px;box-shadow:inset 0 0 0 5px rgba(255,238,208,.10),inset 0 0 65px #0003,0 0 28px #0004}
+.scene .ornate-corners:before,.scene .ornate-corners:after{content:"✿";position:absolute;left:50%;transform:translateX(-50%);color:#f8dfb5;font-size:23px;text-shadow:0 2px 12px #351c20}
+.scene .ornate-corners:before{top:10px}.scene .ornate-corners:after{bottom:9px}
+.scene .copy{width:min(100%,610px);max-height:calc(100dvh - 150px);padding:clamp(24px,5vh,46px) clamp(18px,5vw,36px);border:1px solid rgba(255,224,180,.74);border-radius:48% 48% 18px 18px/9% 9% 18px 18px;background:linear-gradient(180deg,rgba(40,22,24,.76),rgba(23,13,18,.82));box-shadow:0 25px 90px #09030688,inset 0 0 0 5px rgba(255,233,203,.08);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;transform:translateY(48px) scale(.94);filter:blur(10px);transition:opacity 1s .12s,transform 1.3s cubic-bezier(.16,.78,.18,1),filter 1s}
+.scene.active .copy{opacity:1;transform:none;filter:none}
+.scene .copy:before{content:"";position:absolute;inset:9px;border:1px solid rgba(255,224,180,.30);border-radius:inherit;pointer-events:none}
+.scene .copy>*{position:relative}
+.scene .eyebrow{font-size:10px;letter-spacing:4px;color:#f7d9ad}
+.scene .copy h1{font-size:clamp(43px,10vw,74px);line-height:.96;letter-spacing:.3px;color:#fff0d5;text-shadow:0 4px 20px #14090c}
+.scene .ornament{font-size:21px;color:#f3d3a5;margin:20px auto}
+.scene .lead{font-size:clamp(21px,5vw,27px);color:#fff9ed;line-height:1.38}
+.scene .support{font-size:clamp(18px,4.4vw,23px);color:#f4e0c9;line-height:1.45}
+.scene .directions{border-radius:3px;letter-spacing:2px;box-shadow:0 5px 20px #08030666}
+.page-no{bottom:calc(env(safe-area-inset-bottom) + 28px);font-size:9px;letter-spacing:4px}
+.swipe-cue{bottom:calc(env(safe-area-inset-bottom) + 9px);font-size:7px;letter-spacing:2.5px}
+.scene.active .ornate-corners{animation:frame-arrive 1.4s both}
+@keyframes frame-arrive{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@media(max-height:720px){.scene .copy{padding:17px 14px;max-height:calc(100dvh - 132px)}.scene .copy h1{font-size:clamp(35px,8vw,56px);margin:10px 0}.scene .ornament{margin:10px auto}.scene .lead,.scene .support{font-size:17px;margin:8px auto}.gate-fold{inset:2.5% 3%}}
+@media(prefers-reduced-motion:reduce){.gate-panel,.gate-medallion,.scene .copy{transition:none!important}}
+
 </style></head><body>
 <button class="sound" id="sound" aria-label="Mute music">♫ MUSIC ON</button><div class="progress"><i id="progress"></i></div>
 <div class="opening" id="opening" style="--cover:url('assets/wedding-opening.webp')">
-      <div class="cover-art" aria-hidden="true"><div class="halo"></div><div class="petals"></div><div class="cover-arch"></div><div class="cover-frame"></div></div>
+      <div class="cover-art" aria-hidden="true"><div class="halo"></div><div class="petals"></div><div class="cover-arch"></div><div class="cover-frame"></div></div><div class="gate-fold" aria-hidden="true"><div class="gate-panel"></div><div class="gate-panel"></div><div class="gate-medallion">A <span style="font-size:.65em">&amp;</span> A</div></div>
       <div class="cover-copy cover-minimal"><div class="crest">✧ &nbsp; ❧ &nbsp; ✧</div><div class="cover-kicker">THE WEDDING INVITATION</div><h2>AKILA <i>&amp;</i><br>ARJUN</h2><div class="cover-rule"></div><p>28 JANUARY 2027 <span class="cover-dot">✦</span> CHENNAI</p><button class="themed-enter" id="enter">OPEN THE INVITATION <b>✦</b></button></div>
     </div>
 <main id="journey"><section class="scene scene-1" data-label="THE INVITATION" style="--scene:url('assets/wedding-opening.webp')">
