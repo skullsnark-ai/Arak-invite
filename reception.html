@@ -328,8 +328,8 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
 
 /* V7 motion film layer — video plays silently beneath editable HTML copy. */
 .motion-video{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
-.scene-2.active .motion-video{opacity:1}
-.scene-2.active .image{opacity:.0}
+.scene-2.video-ready .motion-video{opacity:1}
+.scene-2.video-ready .image{opacity:0}
 @media(prefers-reduced-motion:reduce){.motion-video{display:none!important}.scene-2.active .image{opacity:1}}
 
 
@@ -486,6 +486,16 @@ sound.addEventListener('click',()=>{muted=!muted;audio.muted=muted;sound.textCon
 /* The 14-second watchdog guarantees the invitation is revealed if iOS Safari stalls the opening film. */
 const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&e.intersectionRatio>=.62){const i=pages.indexOf(e.target);pages.forEach(p=>p.classList.remove('active'));e.target.classList.add('active');current=i;progress.style.width=((i+1)/pages.length*100)+'%';}},{root:journey,threshold:[.62,.8]});
 pages.forEach(p=>observer.observe(p));pages[0].classList.add('active');
+const coupleScene=pages.find(page=>page.classList.contains('scene-2'));
+const coupleVideo=coupleScene?.querySelector('.motion-video');
+if(coupleVideo&&coupleScene){
+  const coupleObserver=new IntersectionObserver(([entry])=>{
+    if(entry.isIntersecting&&entry.intersectionRatio>=.62){
+      coupleVideo.play().then(()=>coupleScene.classList.add('video-ready')).catch(()=>coupleScene.classList.remove('video-ready'));
+    }else{coupleVideo.pause();coupleScene.classList.remove('video-ready');}
+  },{root:journey,threshold:[0,.62]});
+  coupleObserver.observe(coupleScene);
+}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){wasPlaying=!audio.paused&&!muted;audio.pause()}else if(wasPlaying&&started&&!muted){audio.play().catch(()=>{})}});
 window.addEventListener('pagehide',()=>{wasPlaying=!audio.paused&&!muted;audio.pause()});
 window.addEventListener('pageshow',()=>{if(wasPlaying&&started&&!muted&&document.visibilityState==='visible')audio.play().catch(()=>{})});
