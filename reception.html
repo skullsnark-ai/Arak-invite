@@ -400,16 +400,44 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
 <audio id="music" preload="auto" autoplay loop playsinline src="https://res.cloudinary.com/vnhymxcr/video/upload/v1798399867/IDK_How_Clean_Karaoke_Karan_Aujla_Punjabi_Karaoke_Pro_shorts_karanaujla_viral.mp3"></audio>
 <script>
 const journey=document.getElementById('journey'),pages=[...document.querySelectorAll('.scene')],opening=document.getElementById('opening'),audio=document.getElementById('music'),sound=document.getElementById('sound'),progress=document.getElementById('progress'),filmOverlay=document.getElementById('filmOverlay'),openingFilm=document.getElementById('openingFilm');
-let started=false,muted=false,wasPlaying=false,current=0;
+let started=false,muted=false,wasPlaying=false,current=0,entranceTimer=null,filmWatchdog=null;
 audio.volume=.62;
 function playMusic(){if(muted)return;audio.muted=false;audio.play().then(()=>{sound.textContent='♫ MUSIC ON'}).catch(()=>{sound.textContent='♫ TAP FOR MUSIC'});}
-function revealInvitation(){if(filmOverlay.dataset.finished==='1')return;filmOverlay.dataset.finished='1';filmOverlay.classList.remove('playing');filmOverlay.classList.add('finished');setTimeout(()=>{filmOverlay.style.display='none';opening.remove();},700);}
-function begin(){if(started)return;started=true;playMusic();opening.classList.add('hide');filmOverlay.classList.add('playing');filmOverlay.setAttribute('aria-hidden','false');openingFilm.currentTime=0;openingFilm.play().catch(()=>revealInvitation());}
+function revealInvitation(){
+  if(filmOverlay.dataset.finished==='1')return;
+  filmOverlay.dataset.finished='1';
+  clearTimeout(filmWatchdog);
+  filmOverlay.classList.remove('playing');
+  filmOverlay.classList.add('finished');
+  openingFilm.pause();
+  setTimeout(()=>{filmOverlay.style.display='none';opening.remove();},700);
+}
+function begin(){
+  if(started)return;
+  started=true;
+  clearTimeout(entranceTimer);
+  playMusic();
+  opening.classList.add('hide');
+  filmOverlay.classList.add('playing');
+  filmOverlay.setAttribute('aria-hidden','false');
+  openingFilm.currentTime=0;
+  filmWatchdog=setTimeout(revealInvitation,14000);
+  openingFilm.play().catch(()=>{
+    openingFilm.muted=true;
+    openingFilm.play().catch(revealInvitation);
+  });
+}
 document.getElementById('enter').addEventListener('click',begin);
+opening.addEventListener('pointerup',event=>{if(!event.target.closest('button'))begin();});
+entranceTimer=setTimeout(begin,3000);
 openingFilm.addEventListener('ended',revealInvitation);
+openingFilm.addEventListener('timeupdate',()=>{
+  if(Number.isFinite(openingFilm.duration)&&openingFilm.duration>0&&openingFilm.currentTime>=openingFilm.duration-.35)revealInvitation();
+});
 openingFilm.addEventListener('error',revealInvitation);
+openingFilm.addEventListener('stalled',()=>{if(started&&!filmWatchdog)filmWatchdog=setTimeout(revealInvitation,14000);});
 sound.addEventListener('click',()=>{muted=!muted;audio.muted=muted;sound.textContent=muted?'♫ MUSIC MUTED':'♫ MUSIC ON';if(!muted&&started)playMusic();});
-/* iPhone Safari starts both soundtrack and film from the disco-ball tap. */
+/* The 14-second watchdog guarantees the invitation is revealed if iOS Safari stalls the opening film. */
 const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&e.intersectionRatio>=.62){const i=pages.indexOf(e.target);pages.forEach(p=>p.classList.remove('active'));e.target.classList.add('active');current=i;progress.style.width=((i+1)/pages.length*100)+'%';}},{root:journey,threshold:[.62,.8]});
 pages.forEach(p=>observer.observe(p));pages[0].classList.add('active');
 document.addEventListener('visibilitychange',()=>{if(document.hidden){wasPlaying=!audio.paused&&!muted;audio.pause()}else if(wasPlaying&&started&&!muted){audio.play().catch(()=>{})}});
