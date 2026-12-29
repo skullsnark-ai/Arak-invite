@@ -181,6 +181,42 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
 }
 
 
+
+/* FINAL WEDDING EXPERIENCE — ornate gate-fold, floral atmosphere, cinematic scene reveals */
+.gate-fold{position:absolute;z-index:4;inset:0;display:grid;grid-template-columns:1fr 1fr;perspective:1500px;pointer-events:none}
+.gate-panel{position:relative;overflow:hidden;background:
+ radial-gradient(ellipse at 50% 50%,rgba(255,248,232,.98),rgba(231,211,174,.96) 70%,rgba(174,139,93,.98));
+ border:1px solid rgba(255,239,203,.8);box-shadow:inset 0 0 55px rgba(112,75,37,.25),0 0 45px #0004;
+ transition:transform 2.2s cubic-bezier(.77,0,.18,1),filter 1.8s}
+.gate-panel:first-child{transform-origin:left center;border-right:1px solid #9e7a4e}
+.gate-panel:last-child{transform-origin:right center;border-left:1px solid #9e7a4e}
+.gate-panel:before{content:"";position:absolute;inset:12px;border:1px solid #a77c4c;border-radius:48% 48% 8px 8px/20% 20% 8px 8px;box-shadow:inset 0 0 25px #b68c5a55}
+.gate-panel:after{content:"";position:absolute;inset:0;background:
+ radial-gradient(ellipse at 50% 0%,#fff8 0 2%,transparent 35%),
+ repeating-linear-gradient(135deg,transparent 0 26px,#9e7a4c0d 27px 28px),
+ radial-gradient(circle at 50% 75%,#c39b6a22,transparent 45%)}
+.gate-panel:first-child{background-image:
+ radial-gradient(ellipse at 50% 50%,rgba(255,248,232,.98),rgba(231,211,174,.96) 70%,rgba(174,139,93,.98)),
+ url('assets/wedding-opening.webp');background-blend-mode:normal,soft-light}
+.gate-medallion{position:absolute;z-index:5;top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(88px,23vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff8e8,#d7b77e);border:2px solid #a77c4c;outline:7px solid #f7e7c488;box-shadow:0 8px 35px #24160855;color:#76502d;font:600 clamp(24px,6vw,38px) "Cormorant Garamond",serif;letter-spacing:1px;transition:opacity .45s,transform 1s}
+.gate-medallion span{font-style:italic;color:#9a6c3e}
+.opening.gate-open .gate-panel:first-child{transform:rotateY(-108deg);filter:brightness(.8)}
+.opening.gate-open .gate-panel:last-child{transform:rotateY(108deg);filter:brightness(.8)}
+.opening.gate-open .gate-medallion{opacity:0;transform:translate(-50%,-50%) scale(.35)}
+.opening.gate-open .cover-copy{opacity:0;transform:translateY(20px);transition:opacity .55s,transform .8s}
+.opening.gate-open{background:#120d0a}
+.opening.gate-open .cover-art{transform:scale(1.12);filter:brightness(1.12);transition:transform 2s,filter 2s}
+.wedding-transition{position:fixed;z-index:75;inset:0;background:#142017 center/cover no-repeat;opacity:0;pointer-events:none;transform:scale(.3);clip-path:circle(18% at 50% 50%)}
+.wedding-transition.run{animation:wedding-reveal 1.35s cubic-bezier(.16,.72,.14,1) both}
+.scene:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.32;background:
+ radial-gradient(ellipse at 4% 8%,rgba(255,222,175,.23),transparent 32%),
+ radial-gradient(ellipse at 96% 88%,rgba(242,195,207,.18),transparent 35%)}
+.scene-1 .image{filter:brightness(.82) saturate(1.18)}
+.scene-3 .image{filter:brightness(.82) saturate(1.2)}
+.scene-4 .image{filter:brightness(.84) saturate(1.15)}
+@keyframes wedding-reveal{0%{opacity:0;transform:scale(.3);clip-path:circle(15% at 50% 50%);filter:blur(0)}18%{opacity:1}68%{opacity:1;transform:scale(1.16);clip-path:circle(100% at 50% 50%);filter:blur(2px)}100%{opacity:0;transform:scale(1.42);clip-path:circle(140% at 50% 50%);filter:blur(16px)}}
+@media(max-width:380px){.gate-medallion{width:88px}}
+@media(prefers-reduced-motion:reduce){.gate-panel,.gate-medallion{transition:none!important}.wedding-transition{display:none}}
 </style></head><body>
 <button class="sound" id="sound" aria-label="Mute music">♫ MUSIC ON</button><div class="progress"><i id="progress"></i></div>
 <div class="opening" id="opening" style="--cover:url('assets/wedding-opening.webp')">
@@ -236,15 +272,17 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
 <audio id="music" preload="auto" autoplay loop playsinline src="https://res.cloudinary.com/vnhymxcr/video/upload/v1798399867/Alfaaz_Song_-_Flute_Version_Cover_by_Siddhi_Prasanna.mp3"></audio>
 <script>
 const journey=document.getElementById('journey'),pages=[...document.querySelectorAll('.scene')],opening=document.getElementById('opening'),audio=document.getElementById('music'),sound=document.getElementById('sound'),progress=document.getElementById('progress');
-let started=false,muted=false,wasPlaying=false,current=0,entranceTimer=null;
+let started=false,muted=false,wasPlaying=false,current=0,entranceTimer=null,transitioning=false;
+const transitionLayer=document.createElement('div');transitionLayer.className='wedding-transition';transitionLayer.setAttribute('aria-hidden','true');document.body.appendChild(transitionLayer);
 audio.volume=.62;
 function playMusic(){if(muted)return;audio.muted=false;audio.play().then(()=>{sound.textContent='♫ MUSIC ON'}).catch(()=>{sound.textContent='♫ TAP FOR MUSIC'});}
-function begin(){if(started)return;started=true;clearTimeout(entranceTimer);playMusic();opening.classList.add('hide');setTimeout(()=>opening.remove(),1600);}
+function begin(){if(started)return;started=true;clearTimeout(entranceTimer);playMusic();transitionLayer.style.backgroundImage="url('assets/wedding-couple.webp')";opening.classList.add('gate-open');setTimeout(()=>{transitionLayer.classList.add('run');opening.classList.add('hide');setTimeout(()=>{opening.remove();transitionLayer.classList.remove('run');},1400);},650);}
 document.getElementById('enter').addEventListener('click',begin);
 opening.addEventListener('pointerup',event=>{if(!event.target.closest('button'))begin();});
 entranceTimer=setTimeout(begin,8000);
 sound.addEventListener('click',()=>{if(!started){started=true;clearTimeout(entranceTimer);opening.classList.add('hide');setTimeout(()=>opening.remove(),1600);}muted=!muted;audio.muted=muted;sound.textContent=muted?'♫ MUSIC MUTED':'♫ MUSIC ON';if(!muted)playMusic();});
-const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&e.intersectionRatio>=.62){const i=pages.indexOf(e.target);pages.forEach(p=>p.classList.remove('active'));e.target.classList.add('active');current=i;progress.style.width=((i+1)/pages.length*100)+'%';}},{root:journey,threshold:[.62,.8]});
+function revealPage(index){if(index===current||transitioning||!started)return;transitioning=true;const image=pages[index].querySelector('.image');transitionLayer.style.backgroundImage=getComputedStyle(image).backgroundImage;transitionLayer.classList.remove('run');void transitionLayer.offsetWidth;transitionLayer.classList.add('run');setTimeout(()=>{transitionLayer.classList.remove('run');transitioning=false;},1350);}
+const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&e.intersectionRatio>=.62){const i=pages.indexOf(e.target);if(i!==current)revealPage(i);pages.forEach(p=>p.classList.remove('active'));e.target.classList.add('active');current=i;progress.style.width=((i+1)/pages.length*100)+'%';}},{root:journey,threshold:[.62,.8]});
 pages.forEach(p=>observer.observe(p));pages[0].classList.add('active');
 const motionScene=pages.find(page=>page.classList.contains('scene-2'));
 const motionVideo=motionScene?.querySelector('.motion-video');
