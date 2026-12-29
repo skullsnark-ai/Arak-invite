@@ -153,7 +153,7 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
           <div class="page-no">01 <span>/</span> 04</div>
           <div class="swipe-cue">SWIPE OR SCROLL <span>↓</span></div>
         </section><section class="scene scene-2" data-label="THE COUPLE" style="--scene:url('assets/wedding-couple.webp')">
-          <div class="image"></div><video class="motion-video" autoplay muted loop playsinline preload="auto" poster="assets/wedding-couple.webp"><source src="assets/wedding-cinematic-scenes.mp4" type="video/mp4"></video><div class="vignette"></div>
+          <div class="image"></div><video class="motion-video" muted playsinline preload="metadata" poster="assets/wedding-couple.webp"><source src="assets/wedding-cinematic-scenes.mp4" type="video/mp4"></video><div class="vignette"></div>
           <div class="ornate-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <article class="copy">
             <div class="eyebrow">THE COUPLE</div>
@@ -189,21 +189,27 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
 <audio id="music" preload="auto" autoplay loop playsinline src="https://res.cloudinary.com/vnhymxcr/video/upload/v1798399867/Alfaaz_Song_-_Flute_Version_Cover_by_Siddhi_Prasanna.mp3"></audio>
 <script>
 const journey=document.getElementById('journey'),pages=[...document.querySelectorAll('.scene')],opening=document.getElementById('opening'),audio=document.getElementById('music'),sound=document.getElementById('sound'),progress=document.getElementById('progress');
-let started=false,muted=false,wasPlaying=false,current=0;
+let started=false,muted=false,wasPlaying=false,current=0,entranceTimer=null;
 audio.volume=.62;
 function playMusic(){if(muted)return;audio.muted=false;audio.play().then(()=>{sound.textContent='♫ MUSIC ON'}).catch(()=>{sound.textContent='♫ TAP FOR MUSIC'});}
-function begin(){if(started){playMusic();return;}started=true;playMusic();opening.classList.add('hide');setTimeout(()=>opening.remove(),1600);}
+function begin(){if(started)return;started=true;clearTimeout(entranceTimer);playMusic();opening.classList.add('hide');setTimeout(()=>opening.remove(),1600);}
 document.getElementById('enter').addEventListener('click',begin);
-sound.addEventListener('click',()=>{if(!started){started=true;opening.classList.add('hide');setTimeout(()=>opening.remove(),1600);}muted=!muted;audio.muted=muted;sound.textContent=muted?'♫ MUSIC MUTED':'♫ MUSIC ON';if(!muted)playMusic();});
-/* Attempt audible playback immediately on page load. iOS Safari may require a guest gesture. */
-/* Attempt audible playback immediately on page load, while the entrance is still visible. */
-playMusic();
-/* V6.7 immediate audio readiness retry */
-audio.addEventListener('canplay',()=>{if(audio.paused&&!muted)playMusic();},{once:true});
-window.addEventListener('load',()=>{if(audio.paused&&!muted)playMusic();},{once:true});
-['pointerdown','touchstart','click','keydown'].forEach(evt=>document.addEventListener(evt,()=>{if(!muted&&audio.paused)playMusic();},{once:true,passive:true}));
+opening.addEventListener('pointerup',event=>{if(!event.target.closest('button'))begin();});
+entranceTimer=setTimeout(begin,3000);
+sound.addEventListener('click',()=>{if(!started){started=true;clearTimeout(entranceTimer);opening.classList.add('hide');setTimeout(()=>opening.remove(),1600);}muted=!muted;audio.muted=muted;sound.textContent=muted?'♫ MUSIC MUTED':'♫ MUSIC ON';if(!muted)playMusic();});
 const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&e.intersectionRatio>=.62){const i=pages.indexOf(e.target);pages.forEach(p=>p.classList.remove('active'));e.target.classList.add('active');current=i;progress.style.width=((i+1)/pages.length*100)+'%';}},{root:journey,threshold:[.62,.8]});
 pages.forEach(p=>observer.observe(p));pages[0].classList.add('active');
+const motionScene=pages.find(page=>page.classList.contains('scene-2'));
+const motionVideo=motionScene?.querySelector('.motion-video');
+if(motionVideo&&motionScene){
+  const motionObserver=new IntersectionObserver(([entry])=>{
+    if(entry.isIntersecting&&entry.intersectionRatio>=.62){
+      if(motionVideo.ended)motionVideo.currentTime=0;
+      motionVideo.play().catch(()=>{});
+    }else{motionVideo.pause();}
+  },{root:journey,threshold:[0,.62]});
+  motionObserver.observe(motionScene);
+}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){wasPlaying=!audio.paused&&!muted;audio.pause()}else if(wasPlaying&&started&&!muted){audio.play().catch(()=>{})}});
 window.addEventListener('pagehide',()=>{wasPlaying=!audio.paused&&!muted;audio.pause()});
 window.addEventListener('pageshow',()=>{if(wasPlaying&&started&&!muted&&document.visibilityState==='visible')audio.play().catch(()=>{})});
