@@ -485,10 +485,12 @@ function begin(){
   started=true;
   clearTimeout(entranceTimer);
   playMusic();
+  storyTransition.style.backgroundImage="url('assets/reception-couple-motion.gif')";
   opening.classList.add('ball-zoom');
   setTimeout(()=>{
+    storyTransition.classList.add('run');
     opening.classList.add('hide');
-    setTimeout(()=>opening.remove(),1250);
+    setTimeout(()=>{opening.remove();storyTransition.classList.remove('run');},1250);
   },1150);
 }
 function enterFromBall(){begin();}
