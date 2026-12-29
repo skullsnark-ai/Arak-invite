@@ -341,6 +341,52 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
 .opening.hide{opacity:0;transform:scale(1.08);pointer-events:none}
 @media(prefers-reduced-motion:reduce){.film-overlay{transition:none}}
 
+
+/* CINEMATIC HYBRID V1 — lightweight atmospheric motion, no external libraries */
+.cinematic-atmosphere{
+  position:absolute;z-index:-1;inset:-12%;overflow:hidden;pointer-events:none;
+  opacity:.52;mix-blend-mode:screen;
+  background:
+    radial-gradient(ellipse at 18% 22%,rgba(255,226,170,.16),transparent 34%),
+    radial-gradient(ellipse at 82% 68%,rgba(255,190,215,.12),transparent 38%),
+    linear-gradient(115deg,transparent 35%,rgba(255,255,255,.055) 48%,transparent 59%);
+  background-size:100% 100%,100% 100%,220% 100%;
+  background-position:center,center,180% 0;
+  animation:cinema-light-drift 18s ease-in-out infinite alternate;
+  animation-play-state:paused;
+}
+.scene.active .cinematic-atmosphere{animation-play-state:running;opacity:.78}
+.cinematic-atmosphere:before,.cinematic-atmosphere:after{
+  content:"";position:absolute;inset:-15%;
+  background-image:
+    radial-gradient(circle,rgba(255,241,205,.9) 0 1px,transparent 1.8px),
+    radial-gradient(circle,rgba(255,218,190,.65) 0 1px,transparent 2px),
+    radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.7px);
+  background-size:83px 97px,127px 139px,181px 163px;
+  background-position:0 0,37px 61px,90px 20px;
+  opacity:.46;animation:cinema-particle-rise 24s linear infinite;
+  animation-play-state:paused;
+}
+.cinematic-atmosphere:after{
+  background-size:151px 173px,197px 211px,109px 131px;
+  background-position:55px 30px,11px 90px,77px 44px;
+  opacity:.28;animation-duration:32s;animation-direction:reverse;
+}
+.scene.active .cinematic-atmosphere:before,.scene.active .cinematic-atmosphere:after{animation-play-state:running}
+.scene-2 .cinematic-atmosphere{opacity:.3}
+.scene-2.active .cinematic-atmosphere{opacity:.62}
+@keyframes cinema-light-drift{
+  from{transform:translate3d(-1.5%,.5%,0) scale(1);background-position:center,center,180% 0}
+  to{transform:translate3d(1.5%,-.5%,0) scale(1.035);background-position:center,center,-20% 0}
+}
+@keyframes cinema-particle-rise{
+  from{transform:translate3d(-1%,3%,0) rotate(0deg)}
+  to{transform:translate3d(1%,-5%,0) rotate(5deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .cinematic-atmosphere,.cinematic-atmosphere:before,.cinematic-atmosphere:after{animation:none!important}
+}
+
 </style></head><body>
 <button class="sound" id="sound" aria-label="Mute music">♫ MUSIC ON</button><div class="progress"><i id="progress"></i></div>
 <div class="opening" id="opening" style="--cover:url('assets/reception-opening.webp')">
@@ -353,7 +399,7 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
   </video>
 </div>
 <main id="journey"><section class="scene scene-1" data-label="THE INVITATION" style="--scene:url('assets/reception-opening.webp')">
-          <div class="image"></div><div class="vignette"></div>
+          <div class="image"></div><div class="vignette"></div><div class="cinematic-atmosphere" aria-hidden="true"></div>
           <div class="ornate-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <article class="copy">
             <div class="eyebrow">THE INVITATION</div>
@@ -364,7 +410,7 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
           <div class="page-no">01 <span>/</span> 04</div>
           <div class="swipe-cue">SWIPE OR SCROLL <span>↓</span></div>
         </section><section class="scene scene-2" data-label="THE COUPLE" style="--scene:url('assets/reception-couple-motion.gif')">
-          <div class="image"></div><video class="motion-video" autoplay muted loop playsinline preload="auto" poster="assets/reception-stage-clean.webp"><source src="assets/reception-couple-motion.mp4" type="video/mp4"></video><div class="vignette"></div>
+          <div class="image"></div><video class="motion-video" autoplay muted loop playsinline preload="auto" poster="assets/reception-stage-clean.webp"><source src="assets/reception-couple-motion.mp4" type="video/mp4"></video><div class="vignette"></div><div class="cinematic-atmosphere" aria-hidden="true"></div>
           <div class="ornate-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <article class="copy">
             <div class="eyebrow">THE COUPLE</div>
@@ -375,7 +421,7 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
           <div class="page-no">02 <span>/</span> 04</div>
           <div class="swipe-cue">SWIPE OR SCROLL <span>↓</span></div>
         </section><section class="scene scene-3" data-label="THE EVENING" style="--scene:url('assets/reception-evening.webp')">
-          <div class="image"></div><div class="vignette"></div>
+          <div class="image"></div><div class="vignette"></div><div class="cinematic-atmosphere" aria-hidden="true"></div>
           <div class="ornate-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <article class="copy">
             <div class="eyebrow">THE EVENING</div>
@@ -386,7 +432,7 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
           <div class="page-no">03 <span>/</span> 04</div>
           <div class="swipe-cue">SWIPE OR SCROLL <span>↓</span></div>
         </section><section class="scene scene-4" data-label="THE CELEBRATION" style="--scene:url('assets/reception-dance.webp')">
-          <div class="image"></div><div class="vignette"></div>
+          <div class="image"></div><div class="vignette"></div><div class="cinematic-atmosphere" aria-hidden="true"></div>
           <div class="ornate-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <article class="copy">
             <div class="eyebrow">THE CELEBRATION</div>
