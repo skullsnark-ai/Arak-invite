@@ -420,14 +420,6 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
 @keyframes instruction-pulse{50%{opacity:.45}}
 @keyframes room-breathe{to{transform:scale(1.12);filter:saturate(1.35) brightness(.92)}}
 @media(prefers-reduced-motion:reduce){.disco-ball,.disco-room,.disco-glow,.disco-instruction{animation:none!important}.story-transition{display:none}}
-
-/* COUPLE-LED PAGE ARRIVALS — foreground entrance, then dissolve into the scene */
-.couple-arrival{position:fixed;z-index:74;inset:0;pointer-events:none;opacity:0;background-position:center;background-repeat:no-repeat;background-size:cover;filter:blur(0) brightness(1.08);transform:scale(.78)}
-.couple-arrival.run{animation:couple-arrive-dissolve 1.95s cubic-bezier(.18,.72,.16,1) both}
-@keyframes couple-arrive-dissolve{0%{opacity:0;transform:scale(.72);filter:blur(0) brightness(1.18)}12%{opacity:1}42%{opacity:1;transform:scale(1.02);filter:blur(0) brightness(1.04)}72%{opacity:.78;transform:scale(1.12);filter:blur(9px) brightness(.9)}100%{opacity:0;transform:scale(1.22);filter:blur(24px) brightness(.78)}}
-.scene .copy{opacity:0!important;transform:translateY(30px) scale(.97)!important;filter:blur(12px)!important;transition:opacity .75s ease .12s,transform .95s cubic-bezier(.2,.7,.2,1) .12s,filter .75s ease .12s!important}
-.scene.revealed .copy{opacity:1!important;transform:none!important;filter:none!important}
-@media(prefers-reduced-motion:reduce){.couple-arrival{display:none}.scene .copy{opacity:1!important;transform:none!important;filter:none!important}}
 </style></head><body>
 <button class="sound" id="sound" aria-label="Mute music">♫ MUSIC ON</button><div class="progress"><i id="progress"></i></div>
 <div class="opening disco-opening" id="opening">
@@ -486,8 +478,6 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
 <script>
 const journey=document.getElementById('journey'),pages=[...document.querySelectorAll('.scene')],opening=document.getElementById('opening'),audio=document.getElementById('music'),sound=document.getElementById('sound'),progress=document.getElementById('progress'),storyTransition=document.getElementById('storyTransition'),discoBall=document.getElementById('discoBall');
 let started=false,muted=false,wasPlaying=false,current=0,entranceTimer=null,transitioning=false;
-const coupleArrival=document.createElement('div');coupleArrival.className='couple-arrival';coupleArrival.setAttribute('aria-hidden','true');document.body.appendChild(coupleArrival);
-function showCoupleArrival(index){const page=pages[index],image=page.querySelector('.image');coupleArrival.style.backgroundImage=getComputedStyle(image).backgroundImage;coupleArrival.classList.remove('run');void coupleArrival.offsetWidth;coupleArrival.classList.add('run');pages.forEach(p=>p.classList.remove('revealed'));setTimeout(()=>page.classList.add('revealed'),1320);setTimeout(()=>coupleArrival.classList.remove('run'),2000);}
 audio.volume=.62;
 function playMusic(){if(muted)return;audio.muted=false;audio.play().then(()=>{sound.textContent='♫ MUSIC ON'}).catch(()=>{sound.textContent='♫ TAP FOR MUSIC'});}
 function begin(){
@@ -516,7 +506,6 @@ function playPageTransition(index){
   const page=pages[index], image=page.querySelector('.image');
   const bg=getComputedStyle(image).backgroundImage;
   storyTransition.style.backgroundImage=bg;
-  showCoupleArrival(index);
   storyTransition.classList.remove('run');
   void storyTransition.offsetWidth;
   storyTransition.classList.add('run');
@@ -524,7 +513,6 @@ function playPageTransition(index){
 }
 const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&e.intersectionRatio>=.62){const i=pages.indexOf(e.target);if(i!==current)playPageTransition(i);pages.forEach(p=>p.classList.remove('active'));e.target.classList.add('active');current=i;progress.style.width=((i+1)/pages.length*100)+'%';}},{root:journey,threshold:[.62,.8]});
 pages.forEach(p=>observer.observe(p));pages[0].classList.add('active');
-setTimeout(()=>{if(started)showCoupleArrival(0);},1750);
 const coupleScene=pages.find(page=>page.classList.contains('scene-2'));
 const coupleVideo=coupleScene?.querySelector('.motion-video');
 if(coupleVideo&&coupleScene){
