@@ -412,9 +412,20 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
 .opening.hide{opacity:0;transform:scale(1.04);pointer-events:none}
 .story-transition{position:fixed;z-index:75;inset:0;background:#100713 center/cover no-repeat;opacity:0;pointer-events:none;transform:scale(.28);filter:blur(0);clip-path:circle(20% at 50% 48%)}
 .story-transition.run{animation:frame-zoom-reveal 1.25s cubic-bezier(.18,.72,.14,1) both}
+.story-transition.effect-1.run{animation:film-flare 1.35s cubic-bezier(.2,.7,.15,1) both}
+.story-transition.effect-2.run{animation:whip-dissolve 1.2s cubic-bezier(.2,.7,.15,1) both}
+.story-transition.effect-3.run{animation:curtain-reveal 1.4s cubic-bezier(.2,.7,.15,1) both}
+.story-transition.effect-4.run{animation:frame-zoom-reveal 1.45s cubic-bezier(.2,.7,.15,1) both}
+@keyframes film-flare{0%{opacity:0;transform:scale(1.2);filter:blur(18px) brightness(1.8)}18%{opacity:1}55%{opacity:1;transform:scale(1.02);filter:blur(3px) brightness(1.35)}100%{opacity:0;transform:scale(.94);filter:blur(22px) brightness(1.1)}}
+@keyframes whip-dissolve{0%{opacity:0;transform:scale(1.35) translateX(12%);filter:blur(24px)}20%{opacity:1}65%{opacity:1;transform:scale(1.02) translateX(-1%);filter:blur(3px)}100%{opacity:0;transform:scale(.96) translateX(-8%);filter:blur(20px)}}
+@keyframes curtain-reveal{0%{opacity:0;transform:scale(1.08);clip-path:inset(0 50%);filter:blur(10px)}22%{opacity:1}70%{opacity:1;clip-path:inset(0 0);transform:scale(1.02);filter:blur(1px)}100%{opacity:0;clip-path:inset(0 0);transform:scale(.96);filter:blur(18px)}}
 @keyframes ball-enter{0%{transform:translate(-50%,-50%) scale(1)}65%{transform:translate(-50%,-50%) scale(7);filter:brightness(1.5)}100%{transform:translate(-50%,-50%) scale(13);opacity:0;filter:blur(22px)}}
 @keyframes frame-zoom-reveal{0%{opacity:0;transform:scale(.28);filter:blur(0);clip-path:circle(15% at 50% 48%)}22%{opacity:1}70%{opacity:1;transform:scale(1.18);filter:blur(2px);clip-path:circle(100% at 50% 48%)}100%{opacity:0;transform:scale(1.42);filter:blur(18px);clip-path:circle(140% at 50% 48%)}}
 @keyframes disco-turn{to{filter:hue-rotate(360deg)}}
+@keyframes disco-morph{0%,100%{border-radius:50%;transform:translate(-50%,-50%) rotate(0deg) scale(1)}25%{border-radius:42% 58% 48% 52%;transform:translate(-50%,-50%) rotate(8deg) scale(.94,1.06)}50%{border-radius:38% 62% 58% 42%;transform:translate(-50%,-50%) rotate(0deg) scale(1.04,.96)}75%{border-radius:56% 44% 40% 60%;transform:translate(-50%,-50%) rotate(-8deg) scale(.96,1.04)}}
+.disco-ball{animation:disco-turn 12s linear infinite,disco-float 4s ease-in-out infinite,disco-morph 7s ease-in-out infinite;}
+.disco-room{background-image:radial-gradient(ellipse at 50% 35%,rgba(230,170,255,.14),transparent 42%),linear-gradient(180deg,rgba(12,3,18,.16),rgba(12,3,18,.7)),url('assets/reception-dance.webp');}
+
 @keyframes disco-float{50%{margin-top:-12px}}
 @keyframes disco-glow{50%{opacity:.35;transform:translate(-50%,-50%) scale(1.18)}}
 @keyframes instruction-pulse{50%{opacity:.45}}
@@ -451,7 +462,7 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
           </article>
           <div class="page-no">02 <span>/</span> 04</div>
           <div class="swipe-cue">SWIPE OR SCROLL <span>↓</span></div>
-        </section><section class="scene scene-3" data-label="THE EVENING" style="--scene:url('assets/reception-evening.webp')">
+        </section><section class="scene scene-3" data-label="THE EVENING" style="--scene:url('assets/reception-couple.webp')">
           <div class="image"></div><div class="vignette"></div><div class="cinematic-atmosphere" aria-hidden="true"></div>
           <div class="ornate-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <article class="copy">
@@ -467,13 +478,25 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
           <div class="ornate-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <article class="copy">
             <div class="eyebrow">THE CELEBRATION</div>
-            <h1>LOVE. LAUGHTER.<br>MUSIC. DANCE.</h1>
+            <h1>LET THE<br>CELEBRATION BEGIN.</h1>
             <div class="ornament">✦ &nbsp; ❧ &nbsp; ✦</div>
-            <p class="lead">Punjabi beats, Dhol, DJ, Spirits and delicious food!</p><p class="support">Your presence, love and blessings would mean the world to us as we begin this new chapter together.<br><br>With love,<br>The Families of Arjun &amp; Akila<br><br>Let’s celebrate love, togetherness and happily ever after!</p>
+            <p class="lead">Punjabi beats, Dhol, music, dance and a night full of memories.</p><p class="support">Your presence, love and blessings would mean the world to us as we begin this new chapter together.<br><br>With love,<br>The Families of Arjun &amp; Akila<br><br>Let’s celebrate love, togetherness and happily ever after!</p>
           </article>
-          <div class="page-no">04 <span>/</span> 04</div>
+          <div class="page-no">04 <span>/</span> 05</div>
           <div class="swipe-cue">SWIPE OR SCROLL <span>↓</span></div>
-        </section></main>
+        <section class="scene scene-5" data-label="THE FINALE" style="--scene:url('assets/reception-finale.webp')">
+          <div class="image"></div><div class="vignette"></div><div class="cinematic-atmosphere" aria-hidden="true"></div>
+          <div class="ornate-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <article class="copy">
+            <div class="eyebrow">THE FINALE</div>
+            <h1>ONE NIGHT.<br>FOREVER BEGINS.</h1>
+            <div class="ornament">✦ &nbsp; ❧ &nbsp; ✦</div>
+            <p class="lead">ARJUN &amp; AKILA</p>
+            <p class="support">Your presence, love and blessings would mean the world to us.<br><br>With love,<br>The Families of Arjun &amp; Akila</p>
+          </article>
+          <div class="page-no">05 <span>/</span> 05</div>
+          <div class="swipe-cue">A NIGHT TO REMEMBER <span>✦</span></div>
+        </section></section></main>
 <audio id="music" preload="auto" autoplay loop playsinline src="https://res.cloudinary.com/vnhymxcr/video/upload/v1798399867/IDK_How_Clean_Karaoke_Karan_Aujla_Punjabi_Karaoke_Pro_shorts_karanaujla_viral.mp3"></audio>
 <script>
 const journey=document.getElementById('journey'),pages=[...document.querySelectorAll('.scene')],opening=document.getElementById('opening'),audio=document.getElementById('music'),sound=document.getElementById('sound'),progress=document.getElementById('progress'),storyTransition=document.getElementById('storyTransition'),discoBall=document.getElementById('discoBall');
@@ -497,16 +520,17 @@ function enterFromBall(){begin();}
 discoBall.addEventListener('click',enterFromBall);
 discoBall.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enterFromBall();}});
 opening.addEventListener('pointerup',event=>{if(!event.target.closest('#discoBall'))begin();});
-entranceTimer=setTimeout(begin,8000);
+entranceTimer=setTimeout(begin,10000);
 sound.addEventListener('click',()=>{muted=!muted;audio.muted=muted;sound.textContent=muted?'♫ MUSIC MUTED':'♫ MUSIC ON';if(!muted&&started)playMusic();});
-/* Eight-second auto-entry; a direct tap on the disco ball starts the same sequence. */
+/* Ten-second auto-entry; a direct tap on the disco ball starts the same sequence. */
 function playPageTransition(index){
   if(index===current||transitioning||!started)return;
   transitioning=true;
   const page=pages[index], image=page.querySelector('.image');
   const bg=getComputedStyle(image).backgroundImage;
   storyTransition.style.backgroundImage=bg;
-  storyTransition.classList.remove('run');
+  storyTransition.classList.remove('run','effect-1','effect-2','effect-3','effect-4');
+  storyTransition.classList.add('effect-'+((index%4)+1));
   void storyTransition.offsetWidth;
   storyTransition.classList.add('run');
   setTimeout(()=>{storyTransition.classList.remove('run');transitioning=false;},1250);
