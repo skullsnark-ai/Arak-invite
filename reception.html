@@ -442,12 +442,56 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
 .disco-instruction{display:inline-block;margin-top:26px;padding:15px 24px;border:1px solid #f8dfb8;border-radius:40px;background:linear-gradient(#f6e4bd,#b98a50);color:#1b2018;font:600 10px "DM Sans";letter-spacing:1.5px;cursor:pointer;animation:none!important}
 .disco-instruction:after{content:"  ✦"}
 @media(max-height:720px){.disco-copy{padding:20px 14px!important}.disco-copy h2{font-size:clamp(40px,9vw,60px)!important}}
+
+/* REFERENCE FILM PASS — champagne floral palette, dance-led motion, scene-to-scene transitions */
+:root{--gold:#e8c68f;--ink:#1b1018}
+.disco-room{
+  filter:saturate(1.08) brightness(.88)!important;
+  background-image:
+    linear-gradient(180deg,rgba(30,15,22,.08),rgba(24,10,18,.45)),
+    url('assets/reception-opening.webp')!important;
+}
+.disco-copy{background:linear-gradient(160deg,rgba(54,34,34,.18),rgba(28,13,22,.5))!important;border-color:rgba(246,220,178,.72)!important}
+.disco-copy h2{color:#fff0d8!important;text-shadow:0 4px 25px #28131b,0 0 32px #e7c38c55!important}
+.disco-copy h2 em{color:#e8c68f!important}
+.disco-copy p{color:#f9e6ca!important}
+.disco-instruction{background:linear-gradient(120deg,#fff0d3,#d4a96e)!important;color:#2a1820!important;border-color:#fff0d3!important;box-shadow:0 8px 35px #d9ad6a55!important}
+.scene .image{filter:brightness(.84) saturate(1.08) sepia(.05)!important}
+.scene.active .image{filter:brightness(.94) saturate(1.12) sepia(.04)!important}
+.scene .vignette{
+ background:linear-gradient(180deg,rgba(35,17,23,.18),rgba(30,12,20,.10) 36%,rgba(22,8,16,.48)),
+ radial-gradient(ellipse at center,transparent 30%,rgba(20,8,15,.30));
+}
+.scene .copy{border-color:rgba(244,218,178,.58)!important;background:linear-gradient(150deg,rgba(49,28,31,.42),rgba(28,13,22,.58))!important;box-shadow:0 22px 80px #16091055!important}
+.scene .copy h1{color:#fff0d7!important;text-shadow:0 4px 24px #251019,0 0 25px #e6bd8055!important}
+.scene .eyebrow,.scene .ornament{color:#f2d3a3!important}
+.scene .lead{color:#fff7eb!important}
+.scene .support{color:#f8e8d3!important}
+.scene-2 .motion-video{object-position:50% 44%;filter:saturate(1.1) contrast(1.02)}
+.scene-2.video-ready .image{opacity:0}
+.scene-4 .image{background-position:center 40%;filter:brightness(.86) saturate(1.15)!important}
+.scene-4.active .image{transform:scale(1.01) rotate(-.15deg)}
+/* The transition layer emulates the references' card iris, curtain sweep and golden flare. */
+.reference-transition{position:fixed;z-index:110;inset:0;pointer-events:none;opacity:0;visibility:hidden;overflow:hidden;background:radial-gradient(ellipse at center,#fff2d5 0%,#e7c18a 18%,#a66f58 36%,#24121d 70%);mix-blend-mode:normal}
+.reference-transition.run{visibility:visible;animation:reference-iris 1.12s cubic-bezier(.18,.72,.14,1) both}
+.reference-transition.effect-curtain.run{animation:reference-curtain 1.22s cubic-bezier(.2,.72,.16,1) both}
+.reference-transition.effect-flare.run{animation:reference-flare 1.05s cubic-bezier(.16,.75,.16,1) both}
+.reference-transition:after{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 50% 45%,rgba(255,245,218,.95),rgba(246,206,151,.34) 18%,transparent 48%);filter:blur(18px)}
+@keyframes reference-iris{0%{opacity:0;clip-path:circle(0% at 50% 48%);transform:scale(.92)}20%{opacity:1}70%{opacity:1;clip-path:circle(100% at 50% 48%);transform:scale(1.04)}100%{opacity:0;clip-path:circle(145% at 50% 48%);transform:scale(1.12)}}
+@keyframes reference-curtain{0%{opacity:0;clip-path:inset(0 50%);transform:scale(1.06)}18%{opacity:1}65%{opacity:1;clip-path:inset(0 0);transform:scale(1)}100%{opacity:0;clip-path:inset(0 0);transform:scale(.98)}}
+@keyframes reference-flare{0%{opacity:0;filter:blur(24px) brightness(1.8);transform:scale(1.15)}18%{opacity:1}55%{opacity:.9;filter:blur(3px) brightness(1.35);transform:scale(1.02)}100%{opacity:0;filter:blur(22px) brightness(1.1);transform:scale(.96)}}
+.opening.entering .disco-room{transform:scale(1.2);filter:brightness(1.15) saturate(1.2)!important;transition:transform 1.35s cubic-bezier(.2,.7,.1,1),filter 1.1s}
+.opening.entering .disco-copy{opacity:0;transform:translate(-50%,-50%) scale(.92);filter:blur(8px);transition:opacity .35s,transform .9s,filter .7s}
+.scene .copy{transition:opacity .8s,transform 1.05s cubic-bezier(.2,.72,.15,1),filter .8s!important}
+.scene.active .copy{animation:reference-copy-arrive .95s cubic-bezier(.2,.72,.15,1) both}
+@keyframes reference-copy-arrive{0%{transform:translateY(24px) scale(.97);filter:blur(7px);opacity:.2}100%{transform:none;filter:blur(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.reference-transition{display:none!important}.opening.entering .disco-room{transition:none}.scene.active .copy{animation:none}}
 </style></head><body>
 <button class="sound" id="sound" aria-label="Mute music">♫ MUSIC ON</button><div class="progress"><i id="progress"></i></div>
 <div class="opening disco-opening" id="opening">
   <div class="disco-room" aria-hidden="true"></div>
   <div class="disco-ball" id="discoBall" role="button" aria-label="Enter the celebration" tabindex="0"><i></i></div>
-  <div class="disco-copy"><div class="cover-kicker">THE WEDDING RECEPTION</div><h2>ARJUN <em>&amp;</em> AKILA</h2><p>29 JANUARY 2027 · CHENNAI</p><div class="disco-instruction">TAP THE DISCO BALL TO ENTER</div></div>
+  <div class="disco-copy"><div class="cover-kicker">THE WEDDING RECEPTION</div><h2>ARJUN <em>&amp;</em> AKILA</h2><p>29 JANUARY 2027 · CHENNAI</p><div class="disco-instruction">STEP INTO THE CELEBRATION</div></div>
   <div class="disco-glow"></div>
 </div>
 
@@ -508,5 +552,5 @@ h1{font:500 clamp(39px,9vw,70px)/.96 "Cormorant Garamond",serif;color:var(--gold
           <div class="page-no">05 <span>/</span> 05</div>
           <div class="swipe-cue">A NIGHT TO REMEMBER <span>✦</span></div>
         </section></main>
-<audio id="music" preload="auto" autoplay loop playsinline src="https://res.cloudinary.com/vnhymxcr/video/upload/v1798399867/IDK_How_Clean_Karaoke_Karan_Aujla_Punjabi_Karaoke_Pro_shorts_karanaujla_viral.mp3"></audio>
-<script>const journey=document.getElementById('journey'),pages=[...document.querySelectorAll('.scene')],opening=document.getElementById('opening'),audio=document.getElementById('music'),sound=document.getElementById('sound'),progress=document.getElementById('progress');let started=false,muted=false,wasPlaying=false,current=-1;audio.volume=.55;function syncSound(){sound.textContent=muted?'♫ SOUND OFF':audio.paused?'♫ PLAY SOUND':'♫ SOUND ON'}async function begin(){if(started)return;started=true;try{if(!muted)await audio.play()}catch(e){}syncSound();opening.classList.add('hide');setTimeout(()=>opening.remove(),1500);activate(0)}const enter=document.getElementById('enter'),ball=document.getElementById('discoBall');if(enter)enter.addEventListener('click',begin);if(ball)ball.addEventListener('click',begin);const cue=document.querySelector('.disco-instruction');if(cue)cue.addEventListener('click',begin);opening.addEventListener('click',e=>{if(e.target===opening||e.target.classList.contains('cover-art'))begin()});sound.addEventListener('click',async()=>{if(!started){muted=false;await begin();return}muted=!muted;audio.muted=muted;if(muted)audio.pause();else try{await audio.play()}catch(e){}syncSound()});function activate(i){if(i===current)return;current=i;pages.forEach((p,n)=>p.classList.toggle('active',n===i));progress.style.width=((i+1)/pages.length*100)+'%'}const observer=new IntersectionObserver(entries=>{const top=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(top&&top.intersectionRatio>=.58)activate(pages.indexOf(top.target))},{root:journey,threshold:[.25,.45,.58,.75,.9]});pages.forEach(p=>observer.observe(p));pages[0]?.classList.add('active');document.querySelectorAll('.scene video').forEach(v=>{const io=new IntersectionObserver(([e])=>{if(e.isIntersecting&&e.intersectionRatio>=.58)v.play().catch(()=>{});else v.pause()},{root:journey,threshold:[0,.58]});io.observe(v.closest('.scene'))});document.addEventListener('visibilitychange',()=>{if(document.hidden){wasPlaying=!audio.paused&&!muted;audio.pause()}else if(wasPlaying&&started&&!muted)audio.play().catch(()=>{})});window.addEventListener('pagehide',()=>{wasPlaying=!audio.paused&&!muted;audio.pause()});window.addEventListener('pageshow',()=>{if(wasPlaying&&started&&!muted&&document.visibilityState==='visible')audio.play().catch(()=>{})});</script></body></html>
+<div class="reference-transition" id="referenceTransition" aria-hidden="true"></div><audio id="music" preload="auto" autoplay loop playsinline src="https://res.cloudinary.com/vnhymxcr/video/upload/v1798399867/IDK_How_Clean_Karaoke_Karan_Aujla_Punjabi_Karaoke_Pro_shorts_karanaujla_viral.mp3"></audio>
+<script>const journey=document.getElementById('journey'),pages=[...document.querySelectorAll('.scene')],opening=document.getElementById('opening'),audio=document.getElementById('music'),sound=document.getElementById('sound'),progress=document.getElementById('progress');let started=false,muted=false,wasPlaying=false,current=-1;audio.volume=.55;function syncSound(){sound.textContent=muted?'♫ SOUND OFF':audio.paused?'♫ PLAY SOUND':'♫ SOUND ON'}async function begin(){if(started)return;started=true;opening.classList.add('entering');try{if(!muted)await audio.play()}catch(e){}syncSound();runReferenceTransition(0);setTimeout(()=>{opening.classList.add('hide');activate(0)},380);setTimeout(()=>opening.remove(),1750)}const enter=document.getElementById('enter'),ball=document.getElementById('discoBall');if(enter)enter.addEventListener('click',begin);if(ball)ball.addEventListener('click',begin);const cue=document.querySelector('.disco-instruction');if(cue)cue.addEventListener('click',begin);opening.addEventListener('click',e=>{if(e.target===opening||e.target.classList.contains('cover-art'))begin()});sound.addEventListener('click',async()=>{if(!started){muted=false;await begin();return}muted=!muted;audio.muted=muted;if(muted)audio.pause();else try{await audio.play()}catch(e){}syncSound()});let transitionTimer;const transitionLayer=document.getElementById('referenceTransition');function runReferenceTransition(i){if(!transitionLayer||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;clearTimeout(transitionTimer);transitionLayer.className='reference-transition';transitionLayer.classList.add(i%3===0?'effect-flare':i%3===1?'effect-curtain':'');void transitionLayer.offsetWidth;transitionLayer.classList.add('run');transitionTimer=setTimeout(()=>{transitionLayer.className='reference-transition'},1300)}function activate(i){if(i===current)return;if(current>=0)runReferenceTransition(i);current=i;pages.forEach((p,n)=>p.classList.toggle('active',n===i));progress.style.width=((i+1)/pages.length*100)+'%'}const observer=new IntersectionObserver(entries=>{const top=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(top&&top.intersectionRatio>=.58)activate(pages.indexOf(top.target))},{root:journey,threshold:[.25,.45,.58,.75,.9]});pages.forEach(p=>observer.observe(p));pages[0]?.classList.add('active');document.querySelectorAll('.scene video').forEach(v=>{const io=new IntersectionObserver(([e])=>{if(e.isIntersecting&&e.intersectionRatio>=.58)v.play().catch(()=>{});else v.pause()},{root:journey,threshold:[0,.58]});io.observe(v.closest('.scene'))});document.addEventListener('visibilitychange',()=>{if(document.hidden){wasPlaying=!audio.paused&&!muted;audio.pause()}else if(wasPlaying&&started&&!muted)audio.play().catch(()=>{})});window.addEventListener('pagehide',()=>{wasPlaying=!audio.paused&&!muted;audio.pause()});window.addEventListener('pageshow',()=>{if(wasPlaying&&started&&!muted&&document.visibilityState==='visible')audio.play().catch(()=>{})});</script></body></html>
